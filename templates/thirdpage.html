@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Current Skills</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-canvas: #E2DEFA;
+            --bg-app: #F8F6FF;
+            --text-dark: #1F1938;
+            --text-muted: #8F8AA7;
+            --purple-primary: #6F45FF;
+            --purple-light: #A384FF;
+            --card-border-selected: #7E57FF;
+            --shadow-3d: 0px 5px 0px #DDD6F6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background: var(--bg-canvas);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* App Container Phone Shell Layout */
+        .phone-mockup-container {
+            width: 100%;
+            max-width: 412px;
+            background: var(--bg-app);
+            border-radius: 40px;
+            box-shadow: 0px 25px 65px rgba(28, 22, 56, 0.15), inset 0px 0px 0px 2px #FFFFFF;
+            padding: 24px 24px 28px 24px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Top Header Metadata Row */
+        .status-bar-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .status-bar-icons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .action-skip-btn {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--purple-primary);
+            align-self: flex-end;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-bottom: -5px;
+            z-index: 10;
+        }
+
+        /* Top 3D Claymorphic Brain Scene Window */
+        .top-illustration-window {
+            width: 100%;
+            height: 180px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: -15px;
+        }
+
+        .ambient-purple-glow {
+            position: absolute;
+            width: 260px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(163, 132, 255, 0.25) 0%, rgba(248, 246, 255, 0) 70%);
+            z-index: 1;
+        }
+
+        .svg-illustration-canvas {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Global Header Typography Block */
+        .headline-text-block {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .headline-text-block h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .headline-text-block h1 span {
+            background: linear-gradient(90deg, #5933FA 0%, #E94CA1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .headline-text-block p {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #7E7A95;
+            line-height: 1.5;
+            padding: 0 12px;
+        }
+
+        /* Search Input */
+        .search-field-box {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .search-input-element {
+            width: 100%;
+            background: #F1EDFA;
+            border: none;
+            border-radius: 18px;
+            padding: 14px 16px 14px 44px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .search-input-element::placeholder {
+            color: #A4A0B7;
+        }
+
+        .search-lens-svg {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #A4A0B7;
+            display: flex;
+        }
+
+        /* List Headers Section Metadata */
+        .section-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-headline-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .section-right-counter {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #7E7A95;
+        }
+
+        .section-right-counter span {
+            color: var(--purple-primary);
+        }
+
+        /* Interactive 3D Physics Responsive Grid */
+        .skills-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        /* 3D Deep Shadow Base Anchor */
+        .card-3d-base-btn {
+            background: #DDD5F6;
+            border-radius: 16px;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* Dynamic Pop Surface Layer */
+        .card-pop-surface {
+            width: 100%;
+            height: 56px;
+            background: #FFFFFF;
+            border: 1px solid rgba(226, 222, 246, 0.9);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            gap: 6px;
+            transform: translateY(-5px);
+            transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.1), background 0.1s, border-color 0.1s;
+        }
+
+        .icon-render-slot {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .label-render-text {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #2F2949;
+            text-align: left;
+            line-height: 1.25;
+        }
+
+        /* Active/Selected Modifiers */
+        .card-3d-base-btn.is-selected {
+            background: #502BC3;
+        }
+
+        .card-3d-base-btn.is-selected .card-pop-surface {
+            background: #FCFAFF;
+            border: 1.5px solid var(--card-border-selected);
+            box-shadow: 0px 4px 14px rgba(111, 69, 255, 0.08);
+        }
+
+        /* Tactile Hover Animation Patterns */
+        .card-3d-base-btn:hover .card-pop-surface {
+            transform: translateY(-6px);
+        }
+
+        .card-3d-base-btn:active .card-pop-surface {
+            transform: translateY(0px);
+        }
+
+        /* Corner Circle Verification Badges */
+        .corner-badge-dot {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 16px;
+            height: 16px;
+            background: var(--purple-primary);
+            border-radius: 50%;
+            border: 1.5px solid #FFFFFF;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            color: #FFFFFF;
+        }
+
+        .card-3d-base-btn.is-selected .corner-badge-dot {
+            display: flex;
+        }
+
+        /* --- Star Rating Matrix Stack --- */
+        .rating-panel-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .rating-row-card {
+            background: #FFFFFF;
+            border-radius: 18px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0px 4px 16px rgba(143, 138, 167, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .rating-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 110px;
+        }
+
+        .rating-meta-left span {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stars-row-flex {
+            display: flex;
+            gap: 4px;
+        }
+
+        .star-shape {
+            font-size: 16px;
+            color: #E7E3FA;
+        }
+
+        /* Colorful vibrant purple style for highlighted stars */
+        .star-shape.active-gold {
+            color: #7E57FF;
+        }
+
+        .dropdown-menu-select {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #8D89A6;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            padding-right: 12px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%238D89A6' stroke-width='3'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right center;
+        }
+
+        /* Execution Footer Elements */
+        .footer-action-block {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .main-submit-3d-btn {
+            width: 100%;
+            background: #000000;
+            border-radius: 22px;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .main-submit-surface {
+            width: 100%;
+            background: #171521;
+            color: #FFFFFF;
+            padding: 15px;
+            border-radius: 22px;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transform: translateY(-5px);
+            transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.1), background 0.1s;
+        }
+
+        .main-submit-3d-btn:hover .main-submit-surface {
+            transform: translateY(-6px);
+            background: #231F33;
+        }
+
+        .main-submit-3d-btn:active .main-submit-surface {
+            transform: translateY(0px);
+        }
+
+        /* Dots Page Indicator Layout Centered */
+        .dots-indicator-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 14px;
+            padding: 10px 0;
+        }
+
+        .indicator-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #EAE5F7;
+            transition: all 0.2s ease;
+        }
+
+        .indicator-dot.active {
+            background-color: var(--purple-primary);
+            width: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <svg style="display: none;">
+        <g id="master-icon-python">
+            <path d="M12 2C8.6 2 7.8 2.6 7.8 4.7v2.1h4.3V7.3H6.4C4.8 7.3 3.5 8.3 3.5 11.2c0 2.9 1.1 3.8 2.9 3.8h1.4V13c0-2.4 1.7-3.8 4.3-3.8h4.3V5.3C16.4 3.2 15.4 2 12 2z" fill="#3774A5"/>
+            <path d="M12 22c3.4 0 4.2-.6 4.2-2.7v-2.1h-4.3v-.5h5.7c1.6 0 2.9-1 2.9-3.9 0-2.9-1.1-3.8-2.9-3.8h-1.4V11c0 2.4-1.7 3.8-4.3 3.8H7.6v3.9C7.6 20.8 8.6 22 12 22z" fill="#FFD43B"/>
+            <circle cx="9.8" cy="4.5" r="0.8" fill="#FFF"/>
+            <circle cx="14.2" cy="19.5" r="0.8" fill="#FFF"/>
+        </g>
+        
+        <g id="master-icon-java">
+            <path d="M4 18c2 1.2 6.5 1.8 10 .5 2.5-.8 4-2 2-2.8M3 14c3.5-1 9-1 13 .5" stroke="#3A7CA5" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M7.5 13c0 0 .5-3 2.5-3.8s3.5.4 2.2 3-3.5 2.2-4.7.8z" fill="#E76F51"/>
+            <path d="M9.5 6C10 4.8 11.2 3 10.8 1.5M12 5.5C13 4.2 14 2.8 13 1" stroke="#E76F51" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <g id="master-icon-cpp">
+            <path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10z" fill="#004482"/>
+            <path d="M12 5.5c-3.5 0-6.5 3-6.5 6.5s3 6.5 6.5 6.5c2.5 0 4.8-1.5 5.7-3.7h-2.8c-.6 1-1.6 1.6-2.9 1.6-2 0-3.6-1.6-3.6-3.6s1.6-3.6 3.6-3.6c1.3 0 2.3.6 2.9 1.6h2.8C16.8 7 14.5 5.5 12 5.5z" fill="#FFFFFF"/>
+            <path d="M18.5 11h-1v-1h-1v1h-1v1h1v1h1v-1h1v-1zm3 0h-1v-1h-1v1h-1v1h1v1h1v-1h1v-1z" fill="#FFFFFF"/>
+        </g>
+
+        <g id="master-icon-sql">
+            <ellipse cx="12" cy="6.5" rx="7.5" ry="3.5" fill="#0288D1"/>
+            <path d="M4.5 6.5v4.5c0 1.8 3.4 3.5 7.5 3.5s7.5-1.7 7.5-3.5V6.5" fill="#03A9F4"/>
+            <path d="M4.5 11v4.5c0 1.8 3.4 3.5 7.5 3.5s7.5-1.7 7.5-3.5V11" fill="#00BCD4"/>
+            <ellipse cx="12" cy="6.5" rx="7.5" ry="3.5" fill="#E1F5FE" opacity="0.35"/>
+            <text x="12" y="14" fill="#FFFFFF" font-size="6.5" font-weight="900" text-anchor="middle" font-family="sans-serif">SQL</text>
+        </g>
+    </svg>
+
+    <div class="phone-mockup-container">
+        <div class="status-bar-row">
+            <span>9:41</span>
+            <div class="status-bar-icons">
+                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><path d="M2 10h1v1H2zm3-2h1v3H5zm3-3h1v6H8zm3-2h1v8h-1zm3-3h1v11h-1z"/></svg>
+                <svg width="22" height="11" viewBox="0 0 22 11" fill="currentColor" style="margin-left:4px;"><rect x="0.5" y="0.5" width="19" height="10" rx="2.5" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="12" height="6" rx="1.5"/></svg>
+            </div>
+        </div>
+
+        <div class="top-illustration-window">
+            <div class="ambient-purple-glow"></div>
+            <div class="svg-illustration-canvas">
+                <svg width="100%" height="100%" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M115 75L68 52M115 88L78 118M205 75L252 52M205 92L245 122M125 45L138 22" stroke="#D5CCFB" stroke-width="2.5" stroke-dasharray="2 2" stroke-linecap="round"/>
+                    <path d="M150 140H170" stroke="#C5B6FB" stroke-width="2"/>
+                    
+                    <text x="35" y="65" fill="#A485FF" font-size="12" font-weight="bold">✦</text>
+                    <text x="275" y="65" fill="#A485FF" font-size="12" font-weight="bold">✦</text>
+                    <text x="255" y="125" fill="#FFA26B" font-size="11">✦</text>
+
+                    <g filter="drop-shadow(0px 6px 12px rgba(118,91,245,0.12))">
+                        <rect x="50" y="40" width="28" height="28" rx="8" fill="#FFFFFF"/>
+                        <text x="64" y="58" fill="#6E44FF" font-size="11" font-weight="900" text-anchor="middle">&lt;/&gt;</text>
+                    </g>
+                    <circle cx="90" cy="40" r="4" fill="#BFA7FF"/>
+
+                    <g filter="drop-shadow(0px 6px 12px rgba(118,91,245,0.12))">
+                        <rect x="48" y="102" width="26" height="26" rx="8" fill="#FFFFFF"/>
+                        <ellipse cx="61" cy="111" rx="5" ry="2" fill="none" stroke="#6E44FF" stroke-width="1.5"/>
+                        <path d="M56 111V115C56 116 58 117 61 117V111" fill="none" stroke="#6E44FF" stroke-width="1.5"/>
+                    </g>
+                    <circle cx="86" cy="118" r="4.5" fill="#BFA7FF"/>
+
+                    <g filter="drop-shadow(0px 6px 12px rgba(118,91,245,0.12))">
+                        <rect x="238" y="32" width="28" height="28" rx="8" fill="#FFFFFF"/>
+                        <line x1="246" y1="52" x2="246" y2="45" stroke="#4874F5" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="252" y1="52" x2="252" y2="40" stroke="#4874F5" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="258" y1="52" x2="258" y2="47" stroke="#4874F5" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+
+                    <g filter="drop-shadow(0px 6px 12px rgba(118,91,245,0.12))">
+                        <rect x="250" y="85" width="28" height="28" rx="8" fill="#FFFFFF"/>
+                        <rect x="256" y="91" width="16" height="12" rx="3" fill="#6E44FF" opacity="0.15"/>
+                        <path d="M258 94h10v6h-4l-3 3v-3h-3V94z" fill="none" stroke="#FA66B3" stroke-width="1.5" stroke-linejoin="round"/>
+                    </g>
+
+                    <g filter="drop-shadow(0px 12px 24px rgba(90,40,230,0.26))">
+                        <path d="M160 30c-25 0-45 16-45 42c0 14 8 23 15 28c3 3 4 6 6 9c3 5 8 9 24 9V30z" fill="url(#clayBrainLeft)"/>
+                        <path d="M160 30c25 0 45 16 45 42c0 14-8 23-15 28c-3 3-4 6-6 9c-3 5-8 9-24 9V30z" fill="url(#clayBrainRight)"/>
+                        
+                        <path d="M132 45c-8 4-12 14-4 22c6 6 12-2 18 2c4 3 0 14 8 18M188 45c8 4 12 14 4 22c-6 6-12-2-18 2c-4 3 0 14-8 18" stroke="#522CC4" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4"/>
+                        <path d="M124 55c-4 6-2 16 4 18M196 55c4 6 2 16-4 18" stroke="#F1EAFF" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+                        <path d="M140 38c-10 4-14 16-8 24M180 38c10 4 14 16 8 24" stroke="#D7C5FF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+                    </g>
+
+                    <g filter="drop-shadow(0px 8px 18px rgba(99,50,230,0.15))">
+                        <rect x="105" y="125" width="110" height="26" rx="13" fill="#FFFFFF"/>
+                        <rect x="113" y="133" width="12" height="9" rx="4.5" fill="#6E44FF"/>
+                        <rect x="129" y="133" width="12" height="9" rx="4.5" fill="#6E44FF"/>
+                        <rect x="145" y="133" width="16" height="9" rx="4.5" fill="#8D64FF"/>
+                        <rect x="165" y="133" width="12" height="9" rx="4.5" fill="#EAE5F7"/>
+                        <rect x="181" y="133" width="12" height="9" rx="4.5" fill="#EAE5F7"/>
+                        <circle cx="201" cy="137.5" r="6.5" fill="#2ECC71"/>
+                        <polyline points="198.5 137.5 200 139 203.5 135.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
+
+                    <defs>
+                        <linearGradient id="clayBrainLeft" x1="115" y1="30" x2="160" y2="118" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#DECFFF"/>
+                            <stop offset="50%" stop-color="#9159FF"/>
+                            <stop offset="100%" stop-color="#4E20D5"/>
+                        </linearGradient>
+                        <linearGradient id="clayBrainRight" x1="205" y1="30" x2="160" y2="118" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#CBB5FF"/>
+                            <stop offset="50%" stop-color="#7B3BFF"/>
+                            <stop offset="100%" stop-color="#3C0EBC"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+
+        <div class="headline-text-block">
+            <h1>Select Your <span>Current Skills</span></h1>
+            <p>Choose the skills you already know so we can identify your skill gaps.</p>
+        </div>
+
+        <div class="search-field-box">
+            <span class="search-lens-svg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input type="text" class="search-input-element" placeholder="Search skills...">
+        </div>
+
+        <div class="section-label-row">
+            <span class="section-headline-title">Choose Your Skills</span>
+            <div class="section-right-counter">Selected <span id="selected-count">0</span> / 12</div>
+        </div>
+
+        <div class="skills-selection-grid">
+            
+            <button class="card-3d-base-btn" data-skill-id="python" data-skill-name="Python">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><use href="#master-icon-python"/></svg>
+                    </div>
+                    <span class="label-render-text">Python</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="java" data-skill-name="Java">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><use href="#master-icon-java"/></svg>
+                    </div>
+                    <span class="label-render-text">Java</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="cpp" data-skill-name="C++">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><use href="#master-icon-cpp"/></svg>
+                    </div>
+                    <span class="label-render-text">C++</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="sql" data-skill-name="SQL">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><use href="#master-icon-sql"/></svg>
+                    </div>
+                    <span class="label-render-text">SQL</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="dsa" data-skill-name="Data Structures">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2l-6 3.5v6l6 3.5l6-3.5v-6z" fill="#4361EE" opacity="0.75"/>
+                            <path d="M6 11.5l6 3.5l6-3.5M12 5.5v13M12 11.5l-6-3.5M12 11.5l6-3.5" stroke="#1F1938" stroke-width="1.2"/>
+                            <path d="M12 13v7l-5-3v-7z" fill="#3F37C9" opacity="0.9"/>
+                            <path d="M12 13v7l5-3v-7z" fill="#4CC9F0" opacity="0.9"/>
+                        </svg>
+                    </div>
+                    <span class="label-render-text">Data Structures</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="ml" data-skill-name="Machine Learning">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5c-4 0-7 2.5-7 6c0 4 3 5 5 6.5V19h4v-1.5c2-1.5 5-2.5 5-6.5c0-3.5-3-6-7-6z" fill="#B39DFF"/>
+                            <path d="M12 5v14" stroke="#522CC4" stroke-width="1.2"/>
+                            <path d="M9 9a3 3 0 0 1 6 0" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <span class="label-render-text">Machine Learning</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="html" data-skill-name="HTML">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 3l1.5 15l6.5 2l6.5-2L20 3H4z" fill="#E44D26"/>
+                            <path d="M12 4.5V18.5l5-1.5l1-11H12z" fill="#F16529"/>
+                            <path d="M9 7.5h6l-.3 3H9.3l.3 3h4.8l-.4 4.5l-2 .5l-2-.5l-.1-1.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <span class="label-render-text">HTML</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="js" data-skill-name="JavaScript">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <rect width="24" height="24" fill="#F7DF1E" rx="4"/>
+                        <text x="21" y="20" fill="#000000" font-size="9" font-weight="900" text-anchor="end">JS</text>
+                    </div>
+                    <span class="label-render-text">JavaScript</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="uiux" data-skill-name="UI/UX Design">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M19.5 3.5a2.12 2.12 0 1 1 3 3L7 22l-4 1l1-4L19.5 3.5z" fill="#EC4899"/>
+                            <path d="M17 6l3 3" stroke="#FFFFFF" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <span class="label-render-text">UI/UX Design</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="cloud" data-skill-name="Cloud Computing">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 15a3 3 0 0 1 0-6h.5a5 5 0 0 1 9.5 0h.5a3.5 3.5 0 0 1 0 7H6z" fill="#3B82F6"/>
+                        </svg>
+                    </div>
+                    <span class="label-render-text">Cloud Computing</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="comm" data-skill-name="Communication">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="5" width="18" height="12" rx="4" fill="#8B5CF6"/>
+                            <path d="M7 16l-3 4v-4h3z" fill="#8B5CF6"/>
+                            <circle cx="8" cy="11" r="1.2" fill="#FFFFFF"/>
+                            <circle cx="12" cy="11" r="1.2" fill="#FFFFFF"/>
+                            <circle cx="16" cy="11" r="1.2" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <span class="label-render-text">Communication</span>
+                </div>
+            </button>
+
+            <button class="card-3d-base-btn" data-skill-id="problem" data-skill-name="Problem Solving">
+                <div class="corner-badge-dot">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="card-pop-surface">
+                    <div class="icon-render-slot">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M13 3a2 2 0 0 1 4 0h3v4a2 2 0 0 1 0 4v3h-3a2 2 0 0 0-4 0v3h-4v-3a2 2 0 0 1 0-4V7h4a2 2 0 0 1 0-4z" fill="#A855F7"/>
+                        </svg>
+                    </div>
+                    <span class="label-render-text">Problem Solving</span>
+                </div>
+            </button>
+        </div>
+
+        <div class="section-label-row" style="margin-bottom: 2px;">
+            <span class="section-headline-title">Rate Your Skill Level</span>
+        </div>
+        <p style="font-size: 12px; color: #8D89A6; margin-bottom: 12px;">Set your expertise level for selected skills</p>
+
+        <div class="rating-panel-stack" id="dynamic-rating-container"></div>
+
+        <div class="footer-action-block">
+            <button class="main-submit-3d-btn" id="analyzeBtn" type="button">
+                <div class="main-submit-surface">
+                    Analyze Skills
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </div>
+            </button>
+            
+            <div class="dots-indicator-container">
+                <div class="indicator-dot"></div>
+                <div class="indicator-dot"></div>
+                <div class="indicator-dot active"></div>
+                <div class="indicator-dot"></div>
+                <div class="indicator-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const selectedCareer = localStorage.getItem("career");
+
+        console.log("Career:", selectedCareer);
+        const ratingContainer = document.getElementById('dynamic-rating-container');
+
+        // Function to handle automatic star coloring based on level dropdown value
+        function updateStarsForCard(cardElement, selectedLevel) {
+            const stars = cardElement.querySelectorAll('.star-shape');
+            let filledStarsCount = 0;
+
+            if (selectedLevel === 'beginner') filledStarsCount = 2;
+            else if (selectedLevel === 'intermediate') filledStarsCount = 3;
+            else if (selectedLevel === 'advanced') filledStarsCount = 4;
+
+            stars.forEach((star, index) => {
+                if (index < filledStarsCount) {
+                    star.classList.add('active-gold');
+                } else {
+                    star.classList.remove('active-gold');
+                }
+            });
+        }
+
+        document.querySelectorAll('.card-3d-base-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                button.classList.toggle('is-selected');
+                
+                const selectedCount = document.querySelectorAll('.card-3d-base-btn.is-selected').length;
+                document.getElementById('selected-count').textContent = selectedCount;
+
+                const skillId = button.getAttribute('data-skill-id');
+                const skillName = button.getAttribute('data-skill-name');
+                const iconSvg = button.querySelector('.icon-render-slot').innerHTML;
+
+                if (button.classList.contains('is-selected')) {
+                    // Create and insert a clean slate card with 5 empty stars
+                    const cardHtml = `
+                        <div class="rating-row-card" data-card-for="${skillId}">
+                            <div class="rating-meta-left">
+                                ${iconSvg}
+                                <span>${skillName}</span>
+                            </div>
+                            <div class="stars-row-flex">
+                                <span class="star-shape">★</span>
+                                <span class="star-shape">★</span>
+                                <span class="star-shape">★</span>
+                                <span class="star-shape">★</span>
+                                <span class="star-shape">★</span>
+                            </div>
+                            <select class="dropdown-menu-select" data-skill="${skillId}">
+                                <option value="" disabled selected>Select Level</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                    `;
+                    ratingContainer.insertAdjacentHTML('beforeend', cardHtml);
+
+                    // Add dynamic listener onto the newly created select option
+                    const newCard = ratingContainer.querySelector(`[data-card-for="${skillId}"]`);
+                    const selectElement = newCard.querySelector('.dropdown-menu-select');
+                    selectElement.addEventListener('change', (e) => {
+                        updateStarsForCard(newCard, e.target.value);
+                    });
+
+                } else {
+                    // Remove card if the user unselects the skill button
+                    const cardToRemove = ratingContainer.querySelector(`[data-card-for="${skillId}"]`);
+                    if (cardToRemove) cardToRemove.remove();
+                }
+            });
+        });
+        document.getElementById("analyzeBtn").addEventListener("click", function () {
+
+            const selectedSkills = [];
+
+            document.querySelectorAll(".rating-row-card").forEach(card => {
+
+                const skill = card.dataset.cardFor;
+                const level = card.querySelector("select").value;
+
+                selectedSkills.push({
+                    skill: skill,
+                    level: level
+                });
+
+            });
+
+    // Save data for later pages
+            localStorage.setItem("selectedSkills", JSON.stringify(selectedSkills));
+
+    // Go to Fourth Page
+            let valid = true;
+
+            document.querySelectorAll(".rating-row-card").forEach(card => {
+
+                const level = card.querySelector("select").value;
+
+                if(level === ""){
+                    valid = false;
+                }
+
+            });
+
+            if(!valid){
+                alert("Please select a level for every selected skill.");
+                return;
+            }
+
+            localStorage.setItem("selectedSkills", JSON.stringify(selectedSkills));
+
+            window.location.href="/fourth";
+
+        });
+    </script>
+</body>
+</html>

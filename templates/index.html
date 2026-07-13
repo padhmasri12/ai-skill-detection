@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skill Gap Detection & Career Development System</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #fbfaff 0%, #f5f0ff 40%, #fbfaff 100%);
+            --primary-purple: #5c3df5;
+            --text-dark: #0f1424;
+            --text-muted: #79819a;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --btn-gradient: linear-gradient(90deg, #533bf6 0%, #b64bc2 50%, #ff5b84 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background: #ede9fe;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+
+        /* Premium Phone Frame Container */
+        .phone-container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-gradient);
+            border-radius: 48px;
+            box-shadow: 0 30px 70px rgba(92, 61, 245, 0.2), 
+                        0 10px 20px rgba(0, 0, 0, 0.05),
+                        inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 24px;
+        }
+
+        /* Status Bar UI */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 32px 4px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            z-index: 10;
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .status-icons span {
+            font-size: 13px;
+        }
+
+        /* Center Complex Diagram Zone */
+        .diagram-section {
+            position: relative;
+            height: 490px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* Dashed Orbit Ring with Soft Glow */
+        .orbit-ring {
+            position: absolute;
+            width: 325px;
+            height: 325px;
+            border: 1.5px dashed rgba(164, 130, 255, 0.35);
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+            box-shadow: inset 0 0 20px rgba(164, 130, 255, 0.05);
+        }
+
+        /* High-fidelity Vector Mountain & Winding Road Graphics */
+        .central-illustration {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .mountain-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 15px 25px rgba(138, 92, 246, 0.25));
+        }
+
+        /* Premium 3D Glassmorphic Floating Cards */
+        .feature-node {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 18px;
+            padding: 10px 8px;
+            width: 112px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02),
+                        0 10px 24px rgba(121, 90, 255, 0.08), 
+                        inset 0 -3px 0 rgba(147, 112, 219, 0.12),
+                        inset 0 2px 0 rgba(255, 255, 255, 0.7);
+            z-index: 5;
+            transform-style: preserve-3d;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                        box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+        }
+
+        /* Sophisticated Multi-axis 3D Interaction on Hover */
+        .feature-node:hover {
+            box-shadow: 0 20px 38px rgba(92, 61, 245, 0.16), 
+                        0 4px 8px rgba(92, 61, 245, 0.06),
+                        inset 0 -1px 0 rgba(147, 112, 219, 0.05),
+                        inset 0 2px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .node-top:hover { transform: translate3d(0, -8px, 20px) rotateX(6deg); }
+        .node-top-left:hover { transform: translate3d(-6px, -6px, 20px) rotateY(-8deg) rotateX(4deg); }
+        .node-top-right:hover { transform: translate3d(6px, -6px, 20px) rotateY(8deg) rotateX(4deg); }
+        .node-bottom-left:hover { transform: translate3d(-6px, 6px, 20px) rotateY(-8deg) rotateX(-4deg); }
+        .node-bottom-right:hover { transform: translate3d(6px, 6px, 20px) rotateY(8deg) rotateX(-4deg); }
+        .node-bottom:hover { transform: translate3d(0, 8px, 20px) rotateX(-6deg); }
+
+        /* Premium Rounded 3D Icon Container inside Nodes */
+        .node-icon-container {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 6px;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(147, 112, 219, 0.12),
+                        inset 0 -2px 0 rgba(0, 0, 0, 0.04);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: translateZ(10px);
+        }
+
+        /* Decorative Embedded Icon SVGs */
+        .node-icon-container svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .feature-node h4 {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+            line-height: 1.25;
+            letter-spacing: -0.1px;
+        }
+
+        .feature-node p {
+            font-size: 8.5px;
+            color: var(--text-muted);
+            line-height: 1.3;
+            font-weight: 400;
+        }
+
+        /* Micro-positioning nodes to flawlessly trace around the mountain */
+        .node-top { top: 12px; left: calc(50% - 56px); }
+        .node-top-left { top: 96px; left: 14px; }
+        .node-top-right { top: 96px; right: 14px; }
+        .node-bottom-left { bottom: 124px; left: 14px; }
+        .node-bottom-right { bottom: 124px; right: 14px; }
+        .node-bottom { bottom: 16px; left: calc(50% - 56px); }
+
+        /* Typography Presentation Elements */
+        .content-section {
+            padding: 0 28px;
+            text-align: center;
+        }
+
+        .welcome-tag {
+            color: var(--primary-purple);
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.2px;
+        }
+
+        .main-title {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #0d1222;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .main-title span.gradient-text {
+            background: linear-gradient(90deg, #4d35f5 0%, #ff6c37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            font-size: 13.5px;
+            color: #636b81;
+            line-height: 1.45;
+            margin-bottom: 24px;
+            padding: 0 8px;
+        }
+
+        /* 3-Column Features Section Base Line Layout */
+        .perks-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 26px;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+            padding-top: 18px;
+        }
+
+        .perk-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .perk-item:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: -3px;
+            top: 15%;
+            height: 70%;
+            width: 1px;
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        .perk-icon-wrapper {
+            width: 28px;
+            height: 28px;
+            margin: 0 auto 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .perk-item h5 {
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--text-dark);
+            letter-spacing: -0.1px;
+        }
+
+        .perk-item p {
+            font-size: 9px;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        /* Upgraded Luxury 3D Action Button */
+        .btn-container {
+            padding: 0 24px;
+            margin-bottom: 16px;
+        }
+
+        .cta-button {
+            width: 100%;
+            background: var(--btn-gradient);
+            border: none;
+            border-radius: 28px;
+            padding: 16px;
+            color: white;
+            font-size: 15.5px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            position: relative;
+            /* Multi-stage box shadows create realistic 3D elevation */
+            box-shadow: 0 10px 24px rgba(83, 59, 246, 0.35), 
+                        inset 0 -4px 0 rgba(0, 0, 0, 0.2),
+                        inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        box-shadow 0.15s ease;
+        }
+
+        /* 3D Dynamic Spring-back Micro-animations */
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(83, 59, 246, 0.42), 
+                        inset 0 -4px 0 rgba(0, 0, 0, 0.2),
+                        inset 0 2px 4px rgba(255, 255, 255, 0.4);
+        }
+
+        .cta-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 10px rgba(83, 59, 246, 0.25), 
+                        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .secondary-link {
+            text-align: center;
+            color: var(--primary-purple);
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 22px;
+            transition: opacity 0.2s ease;
+        }
+
+        .secondary-link:hover {
+            opacity: 0.75;
+        }
+
+        /* Carousel Navigation Bar Indicators */
+        .pagination-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: #e1daf5;
+            border-radius: 50%;
+        }
+
+        .dot.active {
+            background: var(--primary-purple);
+            width: 15px;
+            border-radius: 4px;
+        }
+
+        /* Star Sparkles Backdrop Decorator elements */
+        .sparkle-star {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <!-- System Native Bar Panel -->
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+                <span>📶</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <!-- Upper Visual Circular Diagram Segment -->
+        <div class="diagram-section">
+            <div class="orbit-ring"></div>
+            
+            <!-- Sparkles details mapped from background -->
+            <span class="sparkle-star" style="top:40px; left:80px; font-size:12px;">✦</span>
+            <span class="sparkle-star" style="top:140px; left:90px; font-size:10px;">✦</span>
+            <span class="sparkle-star" style="top:250px; right:50px; font-size:12px;">✦</span>
+
+            <!-- High Fidelity Built-In Vector Mountain & Path System -->
+            <div class="central-illustration">
+                <svg class="mountain-svg" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Mountain Side Gradients -->
+                        <linearGradient id="mountLeft" x1="150" y1="50" x2="60" y2="250" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ba9eff" />
+                            <stop offset="100%" stop-color="#7352eb" />
+                        </linearGradient>
+                        <linearGradient id="mountRight" x1="150" y1="50" x2="240" y2="250" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#9d7cf7" />
+                            <stop offset="100%" stop-color="#5537cc" />
+                        </linearGradient>
+                        <!-- Winding Road Gradient -->
+                        <linearGradient id="roadGrad" x1="150" y1="260" x2="150" y2="70" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#f6efff" />
+                            <stop offset="50%" stop-color="#decaff" />
+                            <stop offset="100%" stop-color="#b89eff" />
+                        </linearGradient>
+                        <!-- Target/Graduation Cap Accents -->
+                        <linearGradient id="targetGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ff6bb3" />
+                            <stop offset="100%" stop-color="#ff4757" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Background Soft Fluffy Clouds -->
+                    <path d="M50 140 C50 130, 70 125, 80 132 C87 124, 105 125, 105 137 C112 137, 115 145, 108 148 L52 148 Z" fill="#ffffff" opacity="0.75" />
+                    <path d="M210 160 C210 152, 225 148, 232 154 C238 148, 252 149, 252 158 C258 158, 260 164, 255 166 L212 166 Z" fill="#ffffff" opacity="0.6" />
+
+                    <!-- Main Mountain Base Structural Pyramids -->
+                    <path d="M150 55 L50 250 L150 250 Z" fill="url(#mountLeft)" />
+                    <path d="M150 55 L250 250 L150 250 Z" fill="url(#mountRight)" />
+
+                    <!-- Flag at Summit Peak -->
+                    <line x1="150" y1="55" x2="150" y2="35" stroke="#ff4081" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M150 35 C162 38, 168 32, 180 37 L180 47 C168 42, 162 48, 150 45 Z" fill="#ff477e" />
+
+                    <!-- Smooth Winding Road Ribbon scaling down to the peak -->
+                    <path d="M110 250 
+                             C 125 240, 175 235, 175 215 
+                             C 175 200, 130 195, 130 175 
+                             C 130 160, 170 155, 170 140
+                             C 170 128, 138 125, 138 112
+                             C 138 102, 162 98, 162 88
+                             L 150 78 L 144 86
+                             C 144 94, 126 98, 126 108
+                             C 126 120, 158 122, 158 134
+                             C 158 146, 118 152, 118 168
+                             C 118 186, 162 190, 162 208
+                             C 162 224, 110 230, 90 250 Z" 
+                          fill="url(#roadGrad)" />
+
+                    <!-- Decorative 3D Elements Near Path (Graduation Cap & Target Board) -->
+                    <!-- Mini Cap on Left -->
+                    <g transform="translate(85, 200) scale(0.7)">
+                        <polygon points="20,5 38,13 20,21 2,13" fill="#4d35f5" />
+                        <polygon points="6,15 6,24 20,30 34,24 34,15 20,22" fill="#3a25cb" />
+                        <path d="M34 14 L38 24" stroke="#ffb300" stroke-width="1.5" stroke-linecap="round" />
+                        <circle cx="38" cy="25" r="2" fill="#ffb300" />
+                    </g>
+
+                    <!-- Mini Target Board on Right -->
+                    <g transform="translate(195, 190) scale(0.85)">
+                        <ellipse cx="20" cy="20" rx="18" ry="14" fill="url(#targetGrad)" />
+                        <ellipse cx="20" cy="20" rx="13" ry="10" fill="#ffffff" />
+                        <ellipse cx="20" cy="20" rx="8" ry="6" fill="url(#targetGrad)" />
+                        <ellipse cx="20" cy="20" rx="4" ry="3" fill="#ffffff" />
+                        <!-- Target Arrow -->
+                        <line x1="32" y1="4" x2="16" y2="16" stroke="#4a5568" stroke-width="2" />
+                        <polygon points="14,14 15,19 19,15" fill="#4a5568" />
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Orbit Interactive Nodes Array -->
+            <div class="feature-node node-top">
+                <div class="node-icon-container">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#ff4081"/></svg>
+                </div>
+                <h4>Career Roadmap</h4>
+                <p>Personalized roadmap to achieve your dream career</p>
+            </div>
+
+            <div class="feature-node node-top-left">
+                <div class="node-icon-container">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M5 19h14V5H5v14zm4-6h2v4H9v-4zm4-4h2v8h-2V9zm-8 6h2v2H5v-2z" fill="#7c4dff"/></svg>
+                </div>
+                <h4>Skill Analysis</h4>
+                <p>Discover your current skills and strengths</p>
+            </div>
+
+            <div class="feature-node node-top-right">
+                <div class="node-icon-container">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-2 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" fill="#00b0ff"/></svg>
+                </div>
+                <h4>Progress Tracking</h4>
+                <p>Track your growth and stay consistent</p>
+            </div>
+
+            <div class="feature-node node-bottom-left">
+                <div class="node-icon-container">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M20 12c0-1.1-.9-2-2-2h-2V8c0-1.1-.9-2-2-2h-2V4c0-1.1-.9-2-2-2S8 2.9 8 4v2H6c-1.1 0-2 .9-2 2v2H2c-1.1 0-2 .9-2 2s.9 2 2 2h2v2c0 1.1.9 2 2 2h2v2c0 1.1.9 2 2 2s2-.9 2-2v-2h2c1.1 0 2-.9 2-2v-2h2c1.1 0 2-.9 2-2z" fill="#e040fb"/></svg>
+                </div>
+                <h4>Skill Gap Detection</h4>
+                <p>Identify gaps and get better</p>
+            </div>
+
+            <div class="feature-node node-bottom-right">
+                <div class="node-icon-container">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z" fill="#00e676"/></svg>
+                </div>
+                <h4>Upskill & Grow</h4>
+                <p>Learn new skills and grow faster</p>
+            </div>
+
+            <div class="feature-node node-bottom">
+                <div class="node-icon-container">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#ffb300"/></svg>
+                </div>
+                <h4>Smart Recommendations</h4>
+                <p>Get AI-powered career suggestions</p>
+            </div>
+        </div>
+
+        <!-- Typography Branding Description Section -->
+        <div class="content-section">
+            <p class="welcome-tag">Welcome to</p>
+            <h1 class="main-title">AI Skill Gap Detection <br><span class="gradient-text">and Career Development System</span></h1>
+            <p class="description">Discover your strengths, identify skill gaps, and get a personalized roadmap to build your dream career. ✨</p>
+            
+            <!-- Horizontal Perks Footer Row -->
+            <div class="perks-row">
+                <div class="perk-item">
+                    <div class="perk-icon-wrapper">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15.5h-2v-2h2v2zm0-4.5h-2V7h2v6z" fill="#5c3df5"/></svg>
+                    </div>
+                    <h5>AI-Powered Insights</h5>
+                    <p>Understand your skills and potential</p>
+                </div>
+                <div class="perk-item">
+                    <div class="perk-icon-wrapper">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="#00e676"/></svg>
+                    </div>
+                    <h5>Personalized Roadmap</h5>
+                    <p>Step-by-step plan tailored for you</p>
+                </div>
+                <div class="perk-item">
+                    <div class="perk-icon-wrapper">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="#ff6c37"/></svg>
+                    </div>
+                    <h5>Career Growth</h5>
+                    <p>Unlock opportunities and achieve your goals</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action System Buttons -->
+        <div class="btn-container">
+            <button class="cta-button" onclick="goToNextPage()">
+                Get Started <span>➔</span>
+            </button>
+        </div>
+        
+
+        <!-- Carousel Pagination Dots Trackers -->
+        <div class="pagination-dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+    <script>
+    function goToNextPage() {
+        window.location.href = "/second";
+    }
+    </script>
+
+</body>
+</html>

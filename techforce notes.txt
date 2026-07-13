@@ -1,0 +1,36 @@
+1. what is rest api using python 
+2. why we use , instead of other backend algorithm
+3. methods available in rest api using python 
+
+
+
+
+code structure  : 
+
+
+* package 
+
+* import methods 
+
+* import refe var 
+
+* main function 
+
+print(var() )
+
+
+* sub functions 
+
+def var ()
+ 
+return 
+
+
+
+logics behind all problems / programs 
+
+input -> processing -> output 
+
+
+in vs code ---> to open new terminal , ctrl + ` ( bottom of esc button )
+and to find --> ctrl + f
