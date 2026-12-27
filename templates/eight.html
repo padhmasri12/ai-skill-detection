@@ -738,51 +738,84 @@
             transform: translateY(4px);
             box-shadow: 0 0px 0px transparent, 0 2px 4px rgba(0,0,0,0.1);
         }
+    /* ===== Theme upgrade ===== */
+        .scrollable-body { padding-top: 18px; }
+        .app-header { position: relative; padding: 16px 14px; border-radius: 26px; background: radial-gradient(circle at 100% 0, rgba(236,72,153,.22), transparent 60%), #fff; border: 1px solid #ece9fb; box-shadow: 0 16px 30px -20px rgba(79,70,229,.6); }
+        .avatar-3d-ring { flex-shrink: 0; width: 86px; height: 86px; padding: 4px; border-radius: 50%; background: conic-gradient(#6366f1, #a855f7, #ec4899, #f59e0b, #6366f1); box-shadow: 0 12px 20px -8px rgba(124,58,237,.6); }
+        .avatar-clip { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid #fff; }
+        .avatar-3d-ring::after { content: ""; position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; border-radius: 50%; background: #22c55e; border: 3px solid #fff; }
+        .avatar-3d-ring { position: relative; }
+        .engineering-pill { background: linear-gradient(90deg, #6366f1, #a855f7); color: #fff; box-shadow: 0 4px 0 #4c3fc0; }
+        .readiness-container-card { background: radial-gradient(circle at 100% 0, rgba(236,72,153,.7), transparent 60%), linear-gradient(135deg, #312e81, #6d28d9); box-shadow: 0 6px 0 #2a2270, 0 18px 30px -12px rgba(76,29,149,.6); }
+        .quad-counters-layout { grid-template-columns: 1fr 1fr; gap: 12px; }
+        .quad-counters-layout .metric-capsule-card { display: grid; grid-template-columns: 46px minmax(0,1fr); column-gap: 10px; align-items: center; text-align: left; padding: 14px; transform: none; border: 1px solid #ece9fb; box-shadow: 0 5px 0 #e8e4f8, 0 14px 24px -16px rgba(79,70,229,.6); }
+        .metric-capsule-card .icon-slot { grid-row: 1 / 4; width: 46px; height: 46px; margin: 0; border-radius: 15px; display: grid; place-items: center; background: color-mix(in srgb, currentColor 14%, #fff); }
+        .content-block-panel, .grid-inside-panel { border: 1px solid #ece9fb; box-shadow: 0 16px 28px -20px rgba(79,70,229,.55); }
+        .visual-conic-ring { box-shadow: 0 10px 18px -8px rgba(79,70,229,.45); }
+        .asymmetric-columns-row { grid-template-columns: 1fr; }
+        .job-card-row-unit { padding: 12px; border: 1px solid #ece9fb; border-left: 4px solid #7158f2; border-radius: 16px; background: #fbfaff; }
+        .achievements-grid-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+        .achievement-3d-token { width: auto; padding: 12px 6px; border-radius: 18px; background: linear-gradient(160deg, #fff, #faf8ff); border: 1px solid #ece9fb; box-shadow: 0 4px 0 #e8e4f8; }
+        .token-icon-3d-box { margin: 0 auto 6px; background: color-mix(in srgb, currentColor 14%, #fff); box-shadow: inset 0 -3px 0 color-mix(in srgb, currentColor 18%, transparent); }
+        .achievements-grid-row:not(:has(.achievement-3d-token))::after { content: "\1F331  Skills you complete will appear here."; grid-column: 1 / -1; text-align: center; font-size: 11px; color: #64748b; padding: 18px; border: 1.5px dashed #bbf7d0; border-radius: 14px; }
+    .avatar-clip img, .initials { width: 100%; height: 100%; object-fit: cover; }
+        .initials { display: grid; place-items: center; font-size: 28px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+        .badge-edit-action { cursor: pointer; }
+        .profile-titles { min-width: 0; }
+        .name-btn { display: inline-block; margin-right: 8px !important; border: 0; background: none; color: #6d28d9; font-size: 11px; font-weight: 700; cursor: pointer; margin: 2px 0 6px; }
+        .name-edit { display: flex; gap: 6px; margin: 4px 0 8px; }
+        .name-edit[hidden] { display: none; }
+        .name-edit input { width: 130px; padding: 6px 9px; border: 1.5px solid #c4b5fd; border-radius: 10px; }
+        .name-edit button { border: 0; border-radius: 10px; padding: 6px 10px; color: #fff; background: #6d28d9; cursor: pointer; }
+        .trait-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+        .trait-chips span { font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #ede9fe; color: #5b21b6; }
+        .avatar-3d-ring { width: 106px !important; height: 106px !important; }
+        #avatar { cursor: pointer; }
+        .avatar-picker { margin: 0 0 16px; padding: 14px; border-radius: 22px; background: #fff; border: 1px solid #ece9fb; box-shadow: 0 16px 28px -18px rgba(79,70,229,.55); text-align: center; }
+        .avatar-picker[hidden] { display: none; }
+        .avatar-picker h4 { font-size: 12px; color: #1e1b4b; margin-bottom: 10px; }
+        #avatarList { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px; justify-content: center; }
+        .avatar-option { width: 72px; height: 72px; padding: 3px; border-radius: 50%; border: 3px solid transparent; background: #fff; overflow: hidden; cursor: pointer; }
+        .avatar-option svg { border-radius: 50%; display: block; }
+        .avatar-option.chosen { border-color: #7c3aed; }
+        .empty-note { font-size: 11px; color: #64748b; text-align: center; padding: 14px; }
     </style>
 </head>
 <body>
 
 <div class="phone-container">
     
-    <div class="system-bar">
-        <span>9:41</span>
-        <div class="system-icons">
-            <i class="fa-solid fa-signal"></i>
-            <i class="fa-solid fa-wifi"></i>
-            <i class="fa-solid fa-battery-full"></i>
-        </div>
-    </div>
-
     <div class="scrollable-body">
         
         <header class="app-header">
             <div class="user-profile-widget">
                 <div class="avatar-3d-ring">
-                    <div class="avatar-clip">
-                        <img src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Padhmasri" alt="User Profile">
-                    </div>
-                    <div class="badge-edit-action"><i class="fa-solid fa-pen"></i></div>
+                    <div class="avatar-clip" id="avatar"></div>
+                        <label class="badge-edit-action" title="Add your photo"><i class="fa-solid fa-camera"></i><input type="file" id="photoInput" accept="image/*" hidden></label>
                 </div>
                 <div class="profile-titles">
                     <h5>Hello,</h5>
-                    <h2>User <span class="wave-emoji">👋</span></h2>
+                    <h2><span id="userName">Add your name</span> <span class="wave-emoji">👋</span></h2>
+                        <button type="button" class="name-btn" id="nameBtn">✏️ Edit name</button> <button type="button" class="name-btn" id="avatarBtn">🎨 Change avatar</button>
+                        <div class="name-edit" id="nameEdit" hidden><input id="nameInput" maxlength="24" placeholder="Your name"><button type="button" id="nameSave">Save</button></div>
                     <div class="engineering-pill">
                         <i class="fa-solid fa-bolt"></i>  {{ career }}
                     </div>
                 </div>
             </div>
-            <div class="header-actions-group">
-                <div class="action-button-circle"><i class="fa-regular fa-bell"></i></div>
             
-            </div>
         </header>
+            <div class="avatar-picker" id="avatarPicker" hidden>
+                <h4>Choose your avatar</h4>
+                <div id="avatarList"></div>
+            </div>
 
         <section class="readiness-container-card">
             <div class="progress-svg-shield">
                 <svg width="96" height="96">
                     <circle cx="48" cy="48" r="40" stroke="rgba(255, 255, 255, 0.2)" stroke-width="6.5" fill="transparent" />
                     <circle cx="48" cy="48" r="40" stroke="#ffffff" stroke-width="6.5" fill="transparent" 
-                            stroke-dasharray="251.3" stroke-dashoffset="47.7" stroke-linecap="round"/>
+                            stroke-dasharray="251.3" stroke-dashoffset="{{ 251.3 * (1 - score / 100) }}" stroke-linecap="round"/>
                 </svg>
                 <div class="text-overlay-inside-circle">
                     <div class="num-percent"> {{ "%.0f"|format(score) }}% </div>
@@ -827,115 +860,42 @@
         <section class="content-block-panel">
             <div class="panel-meta-header">
                 <div class="panel-title-text" style="color: #6366f1;"><i class="fa-solid fa-wand-magic-sparkles"></i> Your Potential</div>
-                <a href="#" class="panel-action-trigger">View Details <i class="fa-solid fa-chevron-right" style="font-size:8px"></i></a>
+                <a href="/fourth" class="panel-action-trigger">Update answers <i class="fa-solid fa-chevron-right" style="font-size:8px"></i></a>
             </div>
             <div class="rings-row-flex">
                 <div class="ring-stat-unit">
-                    <div class="visual-conic-ring" style="background: conic-gradient(#ff6584 85%, #f1f5f9 0);">
+                    <div class="visual-conic-ring" style="background: conic-gradient(#ff6584 0%, #f1f5f9 0);">
                         <div class="visual-conic-ring-inner">
                             <i class="fa-solid fa-fire" style="color:#ff6584"></i>
-                            <span>85%</span>
+                            <span>–</span>
                         </div>
                     </div>
                     <label>Confidence</label>
-                    <div class="improvement-pill-badge" style="background:#fff1f2; color:#ff6584">↑ 13% Imp.</div>
+                    <div class="improvement-pill-badge" style="background:#fff1f2; color:#ff6584">Not answered</div>
                 </div>
                 <div class="ring-stat-unit">
-                    <div class="visual-conic-ring" style="background: conic-gradient(#3b82f6 80%, #f1f5f9 0);">
+                    <div class="visual-conic-ring" style="background: conic-gradient(#3b82f6 0%, #f1f5f9 0);">
                         <div class="visual-conic-ring-inner">
                             <i class="fa-solid fa-calendar" style="color:#3b82f6"></i>
-                            <span>80%</span>
+                            <span>–</span>
                         </div>
                     </div>
                     <label>Consistency</label>
-                    <div class="improvement-pill-badge" style="background:#eff6ff; color:#3b82f6">↑ 12% Imp.</div>
+                    <div class="improvement-pill-badge" style="background:#eff6ff; color:#3b82f6">Not answered</div>
                 </div>
                 <div class="ring-stat-unit">
-                    <div class="visual-conic-ring" style="background: conic-gradient(#9333ea 90%, #f1f5f9 0);">
+                    <div class="visual-conic-ring" style="background: conic-gradient(#9333ea 0%, #f1f5f9 0);">
                         <div class="visual-conic-ring-inner">
                             <i class="fa-solid fa-rocket" style="color:#9333ea"></i>
-                            <span>90%</span>
+                            <span>–</span>
                         </div>
                     </div>
                     <label>Adaptability</label>
-                    <div class="improvement-pill-badge" style="background:#faf5ff; color:#9333ea">↑ 15% Imp.</div>
+                    <div class="improvement-pill-badge" style="background:#faf5ff; color:#9333ea">Not answered</div>
                 </div>
             </div>
-        </section>
-
-        <div class="asymmetric-columns-row">
-            
-            <div class="grid-inside-panel">
-                <div class="panel-meta-header">
-                    <div class="panel-title-text">Recent Activity</div>
-                    <a href="#" class="panel-action-trigger" style="font-size: 9px;">View All</a>
-                </div>
-                <div class="activity-tree">
-                    <div class="tree-branch-node">
-                        <div class="branch-icon-shield" style="background:#10b981;"><i class="fa-solid fa-check"></i></div>
-                        <div class="branch-info-content">
-                            <h5>Completed TensorFlow Basics</h5>
-                            <p>2h ago</p>
-                        </div>
-                    </div>
-                    <div class="tree-branch-node">
-                        <div class="branch-icon-shield" style="background:#3b82f6;"><i class="fa-solid fa-book"></i></div>
-                        <div class="branch-info-content">
-                            <h5>Updated NLP Progress</h5>
-                            <p>Yesterday</p>
-                        </div>
-                    </div>
-                    <div class="tree-branch-node">
-                        <div class="branch-icon-shield" style="background:#7158f2;"><i class="fa-solid fa-paper-plane"></i></div>
-                        <div class="branch-info-content">
-                            <h5>Applied for AI Intern Position</h5>
-                            <p>2 Days ago</p>
-                        </div>
-                    </div>
-                    <div class="tree-branch-node">
-                        <div class="branch-icon-shield" style="background:#ec4899;"><i class="fa-solid fa-star"></i></div>
-                        <div class="branch-info-content">
-                            <h5>Earned "Consistent" Badge</h5>
-                            <p>3 Days ago</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid-inside-panel">
-                <div class="panel-meta-header">
-                    <div class="panel-title-text">Saved Opportunities</div>
-                    <a href="#" class="panel-action-trigger" style="font-size: 9px;">View All</a>
-                </div>
-                <div class="job-items-stack">
-                    <div class="job-card-row-unit">
-                        <div class="job-card-meta-titles">
-                            <h5>AI/ML Engineer <span class="percentage-match-pill" style="background: #e6fbf3; color: #10b981;">92% Match</span></h5>
-                            <p>TechNova Solutions</p>
-                            <div class="job-badge-string"><i class="fa-solid fa-location-dot"></i> Remote • ₹12-18 L</div>
-                        </div>
-                        <i class="fa-solid fa-bookmark ribbon-bookmark"></i>
-                    </div>
-                    <div class="job-card-row-unit">
-                        <div class="job-card-meta-titles">
-                            <h5>Data Scientist <span class="percentage-match-pill" style="background: #eff6ff; color: #3b82f6;">85% Match</span></h5>
-                            <p>DataSense Labs</p>
-                            <div class="job-badge-string"><i class="fa-solid fa-location-dot"></i> Hybrid • ₹8-14 L</div>
-                        </div>
-                        <i class="fa-solid fa-bookmark ribbon-bookmark"></i>
-                    </div>
-                    <div class="job-card-row-unit">
-                        <div class="job-card-meta-titles">
-                            <h5>ML Research <span class="percentage-match-pill" style="background: #fef3c7; color: #d97706;">78% Match</span></h5>
-                            <p>FutureMind</p>
-                            <div class="job-badge-string"><i class="fa-solid fa-location-dot"></i> Remote • ₹10-16 L</div>
-                        </div>
-                        <i class="fa-solid fa-bookmark ribbon-bookmark"></i>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+        <div class="trait-chips" id="traitChips"></div>
+            </section>
 
         <section class="content-block-panel">
 
@@ -1024,5 +984,102 @@
 </div>
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 
+<script>
+const store = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) || fallback; } catch (e) { return fallback; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { alert('Could not save on this device.'); } };
+const $ = id => document.getElementById(id);
+// Illustrated avatars: background, hoodie, skin, hair colour, hair style, glasses, headphones
+const looks = [
+    ['#a5b4fc','#6366f1','#5b3df0','#f6c3a0','#2a2045','short',1,0],
+    ['#fbcfe8','#f472b6','#be185d','#f2b48f','#3b1f2b','long',0,0],
+    ['#99f6e4','#38bdf8','#0f766e','#c98a63','#16120f','curly',0,1],
+    ['#fde68a','#fb923c','#c2410c','#ffd2b0','#7c3f1d','bun',1,0],
+    ['#ddd6fe','#a855f7','#4c1d95','#a86b47','#120c1f','long',1,0],
+    ['#bfdbfe','#818cf8','#1e3a8a','#e8a87c','#241a14','short',0,1]
+];
+function drawAvatar(n) {
+    const [c1, c2, top, skin, hair, style, glasses, phones] = looks[n];
+    const back = style === 'long' ? `<path d="M23 44C20 12 80 12 77 44l5 36q-14 8-22-2H40q-8 10-22 2z" fill="${hair}"/>`
+        : style === 'bun' ? `<circle cx="50" cy="13" r="11" fill="${hair}"/>` : '';
+    const front = style === 'curly'
+        ? [[32,30],[38,20],[50,16],[62,20],[68,30],[44,23],[57,23]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="9.5" fill="${hair}"/>`).join('')
+        : `<path d="M28 44C22 20 36 12 51 13c17 0 27 12 21 33-2-10-4-14-8-18-9 8-22 10-31 7-3 2-4 5-5 9z" fill="${hair}"/>`;
+    return `<svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="Avatar ${n + 1}">
+    <defs><linearGradient id="av${n}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#av${n})"/><circle cx="24" cy="18" r="22" fill="#fff" opacity=".22"/>${back}
+    <path d="M13 102c2-26 17-36 37-36s35 10 37 36z" fill="${top}"/><path d="M38 68q12 16 24 0" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>
+    <path d="M43 56h14v13q-7 9-14 0z" fill="${skin}"/><path d="M43 60q7 6 14 0v5q-7 5-14 0z" fill="#000" opacity=".12"/>
+    <circle cx="30" cy="45" r="4.5" fill="${skin}"/><circle cx="70" cy="45" r="4.5" fill="${skin}"/>
+    <path d="M30 41c0-17 9-25 20-25s20 8 20 25c0 16-10 25-20 25S30 57 30 41z" fill="${skin}"/>${front}
+    <path d="M37 38q5-3 9 0M54 38q5-3 9 0" stroke="${hair}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <g fill="#231a35"><ellipse cx="42" cy="44" rx="2.6" ry="3.2"/><ellipse cx="58" cy="44" rx="2.6" ry="3.2"/></g>
+    <g fill="#fff"><circle cx="43" cy="42.8" r="1"/><circle cx="59" cy="42.8" r="1"/></g>
+    <g fill="#f43f5e" opacity=".22"><circle cx="37" cy="52" r="4"/><circle cx="63" cy="52" r="4"/></g>
+    <path d="M42 54q8 8 16 0z" fill="#fff" stroke="#9f3450" stroke-width="1.6" stroke-linejoin="round"/>
+    ${glasses ? '<g fill="none" stroke="#312e81" stroke-width="1.6"><rect x="35" y="38" width="14" height="12" rx="5"/><rect x="51" y="38" width="14" height="12" rx="5"/><path d="M49 43h2"/></g>' : ''}
+    ${phones ? '<path d="M28 45C27 8 73 8 72 45" fill="none" stroke="#1e1b4b" stroke-width="4"/><g fill="#ec4899"><rect x="23" y="39" width="9" height="16" rx="4.5"/><rect x="68" y="39" width="9" height="16" rx="4.5"/></g>' : ''}
+    </svg>`;
+}
+
+function showProfile() {
+    const name = store('userName', ''), photo = store('userPhoto', '');
+    const chosen = Number(store('userAvatar', 0)) || 0;
+    $('userName').textContent = name || 'Add your name';
+    if (photo) {
+        const img = new Image(); img.src = photo; img.alt = 'Your photo';
+        $('avatar').replaceChildren(img);
+    } else {
+        $('avatar').innerHTML = drawAvatar(chosen);
+    }
+    document.querySelectorAll('.avatar-option').forEach((b, i) => b.classList.toggle('chosen', !photo && i === chosen));
+}
+looks.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'avatar-option'; b.innerHTML = drawAvatar(i).replaceAll('av' + i, 'pick' + i);
+    b.onclick = () => { save('userAvatar', i); try { localStorage.removeItem('userPhoto'); } catch (e) {} showProfile(); };
+    $('avatarList').appendChild(b);
+});
+$('avatarBtn').onclick = $('avatar').onclick = () => { $('avatarPicker').hidden = !$('avatarPicker').hidden; };
+$('nameBtn').onclick = () => { $('nameEdit').hidden = false; $('nameBtn').hidden = true; $('nameInput').value = store('userName', ''); $('nameInput').focus(); };
+function saveName() { save('userName', $('nameInput').value.trim()); $('nameEdit').hidden = true; $('nameBtn').hidden = false; showProfile(); }
+$('nameSave').onclick = saveName;
+$('nameInput').onkeydown = e => { if (e.key === 'Enter') saveName(); };
+$('photoInput').onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+        const c = document.createElement('canvas'), side = Math.min(img.width, img.height);
+        c.width = c.height = 240;
+        c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 240, 240);
+        save('userPhoto', c.toDataURL('image/jpeg', 0.85)); showProfile(); URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+};
+
+// Potential: only what the user answered
+const p = store('potential', {});
+const often = { Daily: 100, Weekly: 75, Monthly: 50, Sometimes: 25 };
+const values = [
+    [p.confidence ? Math.round(p.confidence * 20) : null, p.confidence + ' out of 5'],
+    [often[p.consistency] || null, p.consistency],
+    [p.adaptability ? p.adaptability * 20 : null, p.adaptability + ' out of 5']
+];
+const colors = ['#ff6584', '#3b82f6', '#9333ea'];
+document.querySelectorAll('.ring-stat-unit').forEach((unit, i) => {
+    const [percent, label] = values[i];
+    if (percent === null) return;
+    unit.querySelector('.visual-conic-ring').style.background = 'conic-gradient(' + colors[i] + ' ' + percent + '%, #f1f5f9 0)';
+    unit.querySelector('.visual-conic-ring-inner span').textContent = percent + '%';
+    unit.querySelector('.improvement-pill-badge').textContent = label;
+});
+(p.traits || '').split(',').filter(Boolean).forEach(t => {
+    const chip = document.createElement('span'); chip.textContent = t.trim(); $('traitChips').appendChild(chip);
+});
+
+// Refresh if the page is restored with the Back button
+window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+showProfile();
+</script>
 </body>
 </html>

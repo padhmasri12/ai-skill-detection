@@ -414,6 +414,25 @@
             width: 20px;
             border-radius: 4px;
         }
+    /* ===== Theme upgrade ===== */
+        body { background: radial-gradient(circle at 12% 8%, #cfc2ff, transparent 45%), radial-gradient(circle at 90% 92%, #ffd6e8, transparent 42%), #E2DEFA; }
+        .phone-mockup-container { padding-top: 22px; background: radial-gradient(circle at 100% 0, rgba(233,76,161,.14), transparent 260px), radial-gradient(circle at 0 20%, rgba(89,51,250,.12), transparent 260px), #F8F6FF; }
+        .search-input-element { background: #fff; border: 1.5px solid #e6e0fa; box-shadow: 0 10px 22px -14px rgba(89,51,250,.45); }
+        .search-lens-svg { color: #7F56D9; }
+        .section-right-counter { background: #eee9ff; padding: 4px 11px; border-radius: 20px; }
+        .card-pop-surface { height: 62px; background: linear-gradient(160deg, #fff, #faf8ff); }
+        .icon-render-slot { width: 32px; height: 32px; border-radius: 10px; background: #f1edff; box-shadow: inset 0 -2px 0 rgba(89,51,250,.1); }
+        .icon-render-slot svg { width: 23px; height: 23px; }
+        .card-3d-base-btn.is-selected .card-pop-surface { background: linear-gradient(160deg, #fff, #ede6ff); }
+        .rating-row-card { border: 1px solid #ebe6fc; border-left: 4px solid #6a3df5; border-radius: 18px; box-shadow: 0 10px 20px -14px rgba(89,51,250,.5); }
+        .dropdown-menu-select { background-color: #f3f0ff; border-radius: 10px; padding-top: 6px; padding-bottom: 6px; cursor: pointer; }
+        .star-shape.active-gold { text-shadow: 0 2px 6px rgba(255,170,0,.45); }
+#analyzeBtn { background: #43209f; border-radius: 22px; box-shadow: 0 16px 26px -10px rgba(89,51,250,.55); }
+        #analyzeBtn .main-submit-surface { background: linear-gradient(90deg, #5933FA, #a93fd0 55%, #E94CA1); }
+        .skills-selection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .card-pop-surface { padding-left: 5px; padding-right: 3px; gap: 4px; }
+        .label-render-text { font-size: 9.6px; letter-spacing: -0.2px; }
+        .icon-render-slot { width: 30px; height: 30px; }
     </style>
 </head>
 <body>
@@ -448,84 +467,28 @@
     </svg>
 
     <div class="phone-mockup-container">
-        <div class="status-bar-row">
-            <span>9:41</span>
-            <div class="status-bar-icons">
-                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><path d="M2 10h1v1H2zm3-2h1v3H5zm3-3h1v6H8zm3-2h1v8h-1zm3-3h1v11h-1z"/></svg>
-                <svg width="22" height="11" viewBox="0 0 22 11" fill="currentColor" style="margin-left:4px;"><rect x="0.5" y="0.5" width="19" height="10" rx="2.5" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="12" height="6" rx="1.5"/></svg>
-            </div>
-        </div>
-
         <div class="top-illustration-window">
             <div class="ambient-purple-glow"></div>
             <div class="svg-illustration-canvas">
-                <svg width="100%" height="100%" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M115 75L68 52M115 88L78 118M205 75L252 52M205 92L245 122M125 45L138 22" stroke="#D5CCFB" stroke-width="2.5" stroke-dasharray="2 2" stroke-linecap="round"/>
-                    <path d="M150 140H170" stroke="#C5B6FB" stroke-width="2"/>
-                    
-                    <text x="35" y="65" fill="#A485FF" font-size="12" font-weight="bold">✦</text>
-                    <text x="275" y="65" fill="#A485FF" font-size="12" font-weight="bold">✦</text>
-                    <text x="255" y="125" fill="#FFA26B" font-size="11">✦</text>
-
-                    <g filter="drop-shadow(0px 6px 12px rgba(118,91,245,0.12))">
-                        <rect x="50" y="40" width="28" height="28" rx="8" fill="#FFFFFF"/>
-                        <text x="64" y="58" fill="#6E44FF" font-size="11" font-weight="900" text-anchor="middle">&lt;/&gt;</text>
-                    </g>
-                    <circle cx="90" cy="40" r="4" fill="#BFA7FF"/>
-
-                    <g filter="drop-shadow(0px 6px 12px rgba(118,91,245,0.12))">
-                        <rect x="48" y="102" width="26" height="26" rx="8" fill="#FFFFFF"/>
-                        <ellipse cx="61" cy="111" rx="5" ry="2" fill="none" stroke="#6E44FF" stroke-width="1.5"/>
-                        <path d="M56 111V115C56 116 58 117 61 117V111" fill="none" stroke="#6E44FF" stroke-width="1.5"/>
-                    </g>
-                    <circle cx="86" cy="118" r="4.5" fill="#BFA7FF"/>
-
-                    <g filter="drop-shadow(0px 6px 12px rgba(118,91,245,0.12))">
-                        <rect x="238" y="32" width="28" height="28" rx="8" fill="#FFFFFF"/>
-                        <line x1="246" y1="52" x2="246" y2="45" stroke="#4874F5" stroke-width="2.5" stroke-linecap="round"/>
-                        <line x1="252" y1="52" x2="252" y2="40" stroke="#4874F5" stroke-width="2.5" stroke-linecap="round"/>
-                        <line x1="258" y1="52" x2="258" y2="47" stroke="#4874F5" stroke-width="2.5" stroke-linecap="round"/>
-                    </g>
-
-                    <g filter="drop-shadow(0px 6px 12px rgba(118,91,245,0.12))">
-                        <rect x="250" y="85" width="28" height="28" rx="8" fill="#FFFFFF"/>
-                        <rect x="256" y="91" width="16" height="12" rx="3" fill="#6E44FF" opacity="0.15"/>
-                        <path d="M258 94h10v6h-4l-3 3v-3h-3V94z" fill="none" stroke="#FA66B3" stroke-width="1.5" stroke-linejoin="round"/>
-                    </g>
-
-                    <g filter="drop-shadow(0px 12px 24px rgba(90,40,230,0.26))">
-                        <path d="M160 30c-25 0-45 16-45 42c0 14 8 23 15 28c3 3 4 6 6 9c3 5 8 9 24 9V30z" fill="url(#clayBrainLeft)"/>
-                        <path d="M160 30c25 0 45 16 45 42c0 14-8 23-15 28c-3 3-4 6-6 9c-3 5-8 9-24 9V30z" fill="url(#clayBrainRight)"/>
-                        
-                        <path d="M132 45c-8 4-12 14-4 22c6 6 12-2 18 2c4 3 0 14 8 18M188 45c8 4 12 14 4 22c-6 6-12-2-18 2c-4 3 0 14-8 18" stroke="#522CC4" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4"/>
-                        <path d="M124 55c-4 6-2 16 4 18M196 55c4 6 2 16-4 18" stroke="#F1EAFF" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.8"/>
-                        <path d="M140 38c-10 4-14 16-8 24M180 38c10 4 14 16 8 24" stroke="#D7C5FF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
-                    </g>
-
-                    <g filter="drop-shadow(0px 8px 18px rgba(99,50,230,0.15))">
-                        <rect x="105" y="125" width="110" height="26" rx="13" fill="#FFFFFF"/>
-                        <rect x="113" y="133" width="12" height="9" rx="4.5" fill="#6E44FF"/>
-                        <rect x="129" y="133" width="12" height="9" rx="4.5" fill="#6E44FF"/>
-                        <rect x="145" y="133" width="16" height="9" rx="4.5" fill="#8D64FF"/>
-                        <rect x="165" y="133" width="12" height="9" rx="4.5" fill="#EAE5F7"/>
-                        <rect x="181" y="133" width="12" height="9" rx="4.5" fill="#EAE5F7"/>
-                        <circle cx="201" cy="137.5" r="6.5" fill="#2ECC71"/>
-                        <polyline points="198.5 137.5 200 139 203.5 135.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
-                    </g>
-
-                    <defs>
-                        <linearGradient id="clayBrainLeft" x1="115" y1="30" x2="160" y2="118" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#DECFFF"/>
-                            <stop offset="50%" stop-color="#9159FF"/>
-                            <stop offset="100%" stop-color="#4E20D5"/>
-                        </linearGradient>
-                        <linearGradient id="clayBrainRight" x1="205" y1="30" x2="160" y2="118" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#CBB5FF"/>
-                            <stop offset="50%" stop-color="#7B3BFF"/>
-                            <stop offset="100%" stop-color="#3C0EBC"/>
-                        </linearGradient>
-                    </defs>
-                </svg>
+                <svg width="100%" height="100%" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b69cff"/><stop offset="1" stop-color="#6a3df5"/></linearGradient>
+<linearGradient id="br" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#ff8cc4"/><stop offset="1" stop-color="#8b3fe0"/></linearGradient></defs>
+<path d="M66 35 100 60M64 118 96 100M254 35 220 60M256 118 224 100" stroke="#c5b6fb" stroke-width="1.5" stroke-dasharray="3 4"/>
+<ellipse cx="160" cy="164" rx="52" ry="6" fill="#6a3df5" opacity=".16"/>
+<path d="M150 128h20l-4 24q-6 5-12 0z" fill="#7a4fe6"/>
+<path d="M158 34C146 20 122 22 115 36C99 34 86 47 90 62C77 69 77 89 89 96C84 111 97 127 113 124C119 140 144 143 158 130Z" fill="url(#bl)"/><path d="M158 34C146 20 122 22 115 36C99 34 86 47 90 62C77 69 77 89 89 96C84 111 97 127 113 124C119 140 144 143 158 130Z" fill="url(#br)" transform="matrix(-1 0 0 1 320 0)"/>
+<g stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
+<path d="M115 37q12 3 11 16M91 62q17-5 24 8t21 7M90 96q14 4 22-7t23-3M113 123q-2-16 14-17t16-13M152 45q-14 6-9 18t-5 19M150 108q-8 4-5 14"/></g>
+<g stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+<path d="M166 50h20l12-10M166 70h32l12 12h16M166 92h18l14 16h14M166 114h14l10 12"/></g>
+<g fill="#fff"><circle cx="198" cy="40" r="4"/><circle cx="226" cy="82" r="4"/><circle cx="212" cy="108" r="4"/><circle cx="190" cy="126" r="4"/></g>
+<path d="M160 31v100" stroke="#fff" stroke-width="2.5"/>
+<g transform="translate(36 18)"><rect width="34" height="34" rx="11" fill="#fff" style="filter:drop-shadow(0 6px 8px rgba(93,54,219,.22))"/><g transform="translate(7 7) scale(.84)" stroke="#5D36DB" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></g></g>
+<g transform="translate(30 102)"><rect width="34" height="34" rx="11" fill="#fff" style="filter:drop-shadow(0 6px 8px rgba(93,54,219,.22))"/><g transform="translate(7 7) scale(.84)" stroke="#0a84e0" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></g></g>
+<g transform="translate(250 18)"><rect width="34" height="34" rx="11" fill="#fff" style="filter:drop-shadow(0 6px 8px rgba(93,54,219,.22))"/><g transform="translate(7 7) scale(.84)" stroke="#059669" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-6M12 20V4M19 20v-10"/></g></g>
+<g transform="translate(256 102)"><rect width="34" height="34" rx="11" fill="#fff" style="filter:drop-shadow(0 6px 8px rgba(93,54,219,.22))"/><g transform="translate(7 7) scale(.84)" stroke="#e9467f" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/></g></g>
+<g fill="#a485ff"><path d="m94 14 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM232 140l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+</svg>
             </div>
         </div>
 

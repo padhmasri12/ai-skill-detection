@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Skill Gap Detection & Career Development System</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         :root {
             --bg-gradient: linear-gradient(180deg, #fbfaff 0%, #f5f0ff 40%, #fbfaff 100%);
             --primary-purple: #5c3df5;
@@ -361,19 +362,69 @@
             pointer-events: none;
             opacity: 0.5;
         }
+    /* ===== Theme upgrade (same colours) ===== */
+        * { font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif; }
+        body { background: radial-gradient(circle at 15% 10%, #ddd3ff, transparent 45%),
+               radial-gradient(circle at 90% 90%, #ffd9e6, transparent 40%), #ede9fe; }
+        .phone-container { max-width: 430px; padding: 18px 0 26px; }
+        .diagram-section { height: 540px; margin-top: 0; }
+        .orbit-ring { width: 340px; height: 340px; }
+        .central-illustration { width: 270px; height: 270px; }
+        .feature-node { width: 120px; padding: 12px 8px; border-radius: 20px;
+            background: linear-gradient(160deg, #fff, rgba(255,255,255,.78));
+            box-shadow: 0 1px 2px rgba(40,20,120,.08), 0 14px 28px -8px rgba(92,61,245,.22), inset 0 1px 0 #fff; }
+        .node-top { left: calc(50% - 60px); top: 6px; }
+        .node-bottom { left: calc(50% - 60px); bottom: 6px; }
+        .node-top-left, .node-bottom-left { left: 10px; }
+        .node-top-right, .node-bottom-right { right: 10px; }
+        .node-top-left, .node-top-right { top: 112px; }
+        .node-bottom-left, .node-bottom-right { bottom: 122px; }
+        .feature-node h4 { font-size: 11.5px; }
+        .feature-node p { font-size: 9.5px; color: #626a82; }
+        .node-icon-container, .perk-icon-wrapper {
+            background: linear-gradient(145deg, var(--c1), var(--c2)); border-radius: 14px;
+            box-shadow: 0 8px 16px -6px var(--c2), inset 0 2px 2px rgba(255,255,255,.45), inset 0 -3px 4px rgba(0,0,0,.14); }
+        .node-icon-container { width: 46px; height: 46px; margin-bottom: 8px; }
+        .node-top { --c1:#ff7aa8; --c2:#f0306f; }
+        .node-top-left { --c1:#9b7bff; --c2:#5c3df5; }
+        .node-top-right { --c1:#4ccaff; --c2:#0a84e0; }
+        .node-bottom-left { --c1:#e879f9; --c2:#b426d6; }
+        .node-bottom-right { --c1:#3ddc97; --c2:#059669; }
+        .node-bottom { --c1:#ffc34d; --c2:#f08c00; }
+        .perk-icon-wrapper { width: 40px; height: 40px; margin-bottom: 10px; }
+        .perk-icon-wrapper svg { width: 22px; height: 22px; }
+        .perk-item:nth-child(1) { --c1:#9b7bff; --c2:#5c3df5; }
+        .perk-item:nth-child(2) { --c1:#d579e0; --c2:#a83bb8; }
+        .perk-item:nth-child(3) { --c1:#ff9a6b; --c2:#f4581f; }
+        .perk-item h5 { font-size: 11px; }
+        .perk-item p { font-size: 10px; color: #626a82; }
+        .main-title { font-size: 26px; }
+        .content-section { padding-top: 14px; }
+        .cta-button { font-weight: 700; padding: 17px; }
+        .arrow { transition: transform .2s; }
+        .cta-button:hover .arrow { transform: translateX(4px); }
+        .cta-button:focus-visible { outline: 3px solid #0f1424; outline-offset: 3px; }
+        @media (max-width: 440px) { body { padding: 0; } .phone-container { border-radius: 0; min-height: 100vh; } }
+        @media (max-width: 400px) { .diagram-section { zoom: .88; } }
+        @media (max-width: 350px) { .diagram-section { zoom: .78; } }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Smaller, neater cards */
+        .feature-node { width: 102px; padding: 9px 6px; border-radius: 16px; }
+        .feature-node h4 { font-size: 10.5px; }
+        .feature-node p { font-size: 8.5px; }
+        .node-icon-container { width: 36px; height: 36px; margin-bottom: 6px; border-radius: 11px; }
+        .node-icon-container svg { width: 20px; height: 20px; }
+        .node-top, .node-bottom { left: calc(50% - 51px); }
+        .node-top-left, .node-top-right { top: 108px; }
+        .node-bottom-left, .node-bottom-right { bottom: 112px; }
+        .central-illustration { width: 276px; height: 276px; }
+        .diagram-section { height: 520px; }
+        .sparkle-star { display: none; }
     </style>
 </head>
 <body>
 
     <div class="phone-container">
-        <!-- System Native Bar Panel -->
-        <div class="status-bar">
-            <span>9:41</span>
-            <div class="status-icons">
-                <span>📶</span>
-                <span>🔋</span>
-            </div>
-        </div>
 
         <!-- Upper Visual Circular Diagram Segment -->
         <div class="diagram-section">
@@ -386,83 +437,33 @@
 
             <!-- High Fidelity Built-In Vector Mountain & Path System -->
             <div class="central-illustration">
-                <svg class="mountain-svg" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <!-- Mountain Side Gradients -->
-                        <linearGradient id="mountLeft" x1="150" y1="50" x2="60" y2="250" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#ba9eff" />
-                            <stop offset="100%" stop-color="#7352eb" />
-                        </linearGradient>
-                        <linearGradient id="mountRight" x1="150" y1="50" x2="240" y2="250" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#9d7cf7" />
-                            <stop offset="100%" stop-color="#5537cc" />
-                        </linearGradient>
-                        <!-- Winding Road Gradient -->
-                        <linearGradient id="roadGrad" x1="150" y1="260" x2="150" y2="70" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#f6efff" />
-                            <stop offset="50%" stop-color="#decaff" />
-                            <stop offset="100%" stop-color="#b89eff" />
-                        </linearGradient>
-                        <!-- Target/Graduation Cap Accents -->
-                        <linearGradient id="targetGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#ff6bb3" />
-                            <stop offset="100%" stop-color="#ff4757" />
-                        </linearGradient>
-                    </defs>
-
-                    <!-- Background Soft Fluffy Clouds -->
-                    <path d="M50 140 C50 130, 70 125, 80 132 C87 124, 105 125, 105 137 C112 137, 115 145, 108 148 L52 148 Z" fill="#ffffff" opacity="0.75" />
-                    <path d="M210 160 C210 152, 225 148, 232 154 C238 148, 252 149, 252 158 C258 158, 260 164, 255 166 L212 166 Z" fill="#ffffff" opacity="0.6" />
-
-                    <!-- Main Mountain Base Structural Pyramids -->
-                    <path d="M150 55 L50 250 L150 250 Z" fill="url(#mountLeft)" />
-                    <path d="M150 55 L250 250 L150 250 Z" fill="url(#mountRight)" />
-
-                    <!-- Flag at Summit Peak -->
-                    <line x1="150" y1="55" x2="150" y2="35" stroke="#ff4081" stroke-width="2.5" stroke-linecap="round" />
-                    <path d="M150 35 C162 38, 168 32, 180 37 L180 47 C168 42, 162 48, 150 45 Z" fill="#ff477e" />
-
-                    <!-- Smooth Winding Road Ribbon scaling down to the peak -->
-                    <path d="M110 250 
-                             C 125 240, 175 235, 175 215 
-                             C 175 200, 130 195, 130 175 
-                             C 130 160, 170 155, 170 140
-                             C 170 128, 138 125, 138 112
-                             C 138 102, 162 98, 162 88
-                             L 150 78 L 144 86
-                             C 144 94, 126 98, 126 108
-                             C 126 120, 158 122, 158 134
-                             C 158 146, 118 152, 118 168
-                             C 118 186, 162 190, 162 208
-                             C 162 224, 110 230, 90 250 Z" 
-                          fill="url(#roadGrad)" />
-
-                    <!-- Decorative 3D Elements Near Path (Graduation Cap & Target Board) -->
-                    <!-- Mini Cap on Left -->
-                    <g transform="translate(85, 200) scale(0.7)">
-                        <polygon points="20,5 38,13 20,21 2,13" fill="#4d35f5" />
-                        <polygon points="6,15 6,24 20,30 34,24 34,15 20,22" fill="#3a25cb" />
-                        <path d="M34 14 L38 24" stroke="#ffb300" stroke-width="1.5" stroke-linecap="round" />
-                        <circle cx="38" cy="25" r="2" fill="#ffb300" />
-                    </g>
-
-                    <!-- Mini Target Board on Right -->
-                    <g transform="translate(195, 190) scale(0.85)">
-                        <ellipse cx="20" cy="20" rx="18" ry="14" fill="url(#targetGrad)" />
-                        <ellipse cx="20" cy="20" rx="13" ry="10" fill="#ffffff" />
-                        <ellipse cx="20" cy="20" rx="8" ry="6" fill="url(#targetGrad)" />
-                        <ellipse cx="20" cy="20" rx="4" ry="3" fill="#ffffff" />
-                        <!-- Target Arrow -->
-                        <line x1="32" y1="4" x2="16" y2="16" stroke="#4a5568" stroke-width="2" />
-                        <polygon points="14,14 15,19 19,15" fill="#4a5568" />
-                    </g>
-                </svg>
+                <svg class="mountain-svg" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98bff"/><stop offset="1" stop-color="#6a48ee"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f50e6"/><stop offset="1" stop-color="#3f27b0"/></linearGradient>
+<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbbaff"/><stop offset="1" stop-color="#e9e1ff" stop-opacity=".3"/></linearGradient>
+<linearGradient id="flag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5b84"/><stop offset="1" stop-color="#ff7a4d"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#ff9ab5" stop-opacity=".55"/><stop offset="1" stop-color="#ff9ab5" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="150" cy="80" r="75" fill="url(#sun)"/>
+<path d="M22 250 88 135l52 115zM162 250l56-100 62 100z" fill="url(#far)"/>
+<path d="M150 58 118 112 98 140 40 250h132z" fill="url(#lit)"/>
+<path d="M150 58l30 52 24 34 56 106h-88l-14-70 6-48z" fill="url(#shade)"/>
+<path d="M150 58 122 105l13-6 8 14 10-13 9 9 7-7 10 6z" fill="#fff"/>
+<path d="M150 58l19 33 10 17-10-6-7 7-6-7z" fill="#ddd3ff"/>
+<path d="M108 250C150 232 190 222 180 205S112 190 122 170s58-20 48-37-30-13-22-31" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".92"/>
+<path d="M108 250C150 232 190 222 180 205S112 190 122 170s58-20 48-37-30-13-22-31" stroke="#8b6cf5" stroke-width="1.4" stroke-dasharray="4 6"/>
+<g fill="#fff" stroke="#ff5b84" stroke-width="3"><circle cx="180" cy="205" r="4.5"/><circle cx="122" cy="170" r="4.5"/><circle cx="170" cy="133" r="4.5"/></g>
+<path d="M150 59V28" stroke="#2e1d86" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M151 29c12-5 18 6 31 1v15c-13 5-19-6-31-1z" fill="url(#flag)"/>
+<path d="M30 250h240" stroke="#b9a6fa" stroke-width="2" stroke-linecap="round"/>
+</svg>
             </div>
 
             <!-- Orbit Interactive Nodes Array -->
             <div class="feature-node node-top">
                 <div class="node-icon-container">
-                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#ff4081"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
                 </div>
                 <h4>Career Roadmap</h4>
                 <p>Personalized roadmap to achieve your dream career</p>
@@ -470,7 +471,7 @@
 
             <div class="feature-node node-top-left">
                 <div class="node-icon-container">
-                    <svg viewBox="0 0 24 24" fill="none"><path d="M5 19h14V5H5v14zm4-6h2v4H9v-4zm4-4h2v8h-2V9zm-8 6h2v2H5v-2z" fill="#7c4dff"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></svg>
                 </div>
                 <h4>Skill Analysis</h4>
                 <p>Discover your current skills and strengths</p>
@@ -478,7 +479,7 @@
 
             <div class="feature-node node-top-right">
                 <div class="node-icon-container">
-                    <svg viewBox="0 0 24 24" fill="none"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-2 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" fill="#00b0ff"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M8.5 13l2.5 2.5 4.5-5"/></svg>
                 </div>
                 <h4>Progress Tracking</h4>
                 <p>Track your growth and stay consistent</p>
@@ -486,7 +487,7 @@
 
             <div class="feature-node node-bottom-left">
                 <div class="node-icon-container">
-                    <svg viewBox="0 0 24 24" fill="none"><path d="M20 12c0-1.1-.9-2-2-2h-2V8c0-1.1-.9-2-2-2h-2V4c0-1.1-.9-2-2-2S8 2.9 8 4v2H6c-1.1 0-2 .9-2 2v2H2c-1.1 0-2 .9-2 2s.9 2 2 2h2v2c0 1.1.9 2 2 2h2v2c0 1.1.9 2 2 2s2-.9 2-2v-2h2c1.1 0 2-.9 2-2v-2h2c1.1 0 2-.9 2-2z" fill="#e040fb"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v3.5M10.5 13.8v.1"/></svg>
                 </div>
                 <h4>Skill Gap Detection</h4>
                 <p>Identify gaps and get better</p>
@@ -494,7 +495,7 @@
 
             <div class="feature-node node-bottom-right">
                 <div class="node-icon-container">
-                    <svg viewBox="0 0 24 24" fill="none"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z" fill="#00e676"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
                 </div>
                 <h4>Upskill & Grow</h4>
                 <p>Learn new skills and grow faster</p>
@@ -502,7 +503,7 @@
 
             <div class="feature-node node-bottom">
                 <div class="node-icon-container">
-                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#ffb300"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.5 1.1.5 1.6h6c0-.5 0-1.2.5-1.6A6 6 0 0 0 12 3z"/></svg>
                 </div>
                 <h4>Smart Recommendations</h4>
                 <p>Get AI-powered career suggestions</p>
@@ -519,21 +520,21 @@
             <div class="perks-row">
                 <div class="perk-item">
                     <div class="perk-icon-wrapper">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15.5h-2v-2h2v2zm0-4.5h-2V7h2v6z" fill="#5c3df5"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5.5L19.5 11 14 13l-2 5.5L10 13l-5.5-2L10 8.500z"/><path d="M19 17v4M17 19h4"/></svg>
                     </div>
                     <h5>AI-Powered Insights</h5>
                     <p>Understand your skills and potential</p>
                 </div>
                 <div class="perk-item">
                     <div class="perk-icon-wrapper">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="#00e676"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7"/></svg>
                     </div>
                     <h5>Personalized Roadmap</h5>
                     <p>Step-by-step plan tailored for you</p>
                 </div>
                 <div class="perk-item">
                     <div class="perk-icon-wrapper">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="#ff6c37"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.500V16c3 3 9 3 12 0v-4.500M22 9v5"/></svg>
                     </div>
                     <h5>Career Growth</h5>
                     <p>Unlock opportunities and achieve your goals</p>
@@ -544,7 +545,7 @@
         <!-- Call to Action System Buttons -->
         <div class="btn-container">
             <button class="cta-button" onclick="goToNextPage()">
-                Get Started <span>➔</span>
+                Get Started <span class="arrow" aria-hidden="true">➔</span>
             </button>
         </div>
         

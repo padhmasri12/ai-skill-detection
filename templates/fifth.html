@@ -386,20 +386,42 @@
             0%, 100% { r: 4.5; opacity: 1; }
             50% { r: 6.5; opacity: 0.7; }
         }
+    /* ===== Theme upgrade ===== */
+        .app-container { padding-top: 14px; }
+        .human-profile-container { overflow: hidden; }
+        .ai-core { width: 140px; height: 140px; }
+        .spin-a, .spin-b { transform-origin: 70px 70px; animation: turn 4s linear infinite; }
+        .spin-b { animation: turn 9s linear infinite reverse; }
+        .pulse { transform-origin: 70px 70px; animation: pulse 2s ease-in-out infinite; }
+        .scan { animation: scan 2.4s ease-in-out infinite alternate; }
+        @keyframes turn { to { transform: rotate(360deg); } }
+        @keyframes pulse { 50% { transform: scale(1.07); } }
+        @keyframes scan { to { transform: translateY(50px); } }
+        .network-node { border-radius: 18px; box-shadow: 0 5px 0 #e7e2fb, 0 14px 24px -12px rgba(79,70,229,.45); }
+        .status-glass-card { border: 1px solid #ece9fb; box-shadow: 0 20px 36px -22px rgba(79,70,229,.5); }
+        .card-row { opacity: .42; transition: opacity .4s, background .4s; border-radius: 16px; padding-left: 8px; padding-right: 8px; }
+        .card-row.running { opacity: 1; background: #f3efff; }
+        .card-row.done { opacity: 1; }
+        .icon-box-3d { flex-shrink: 0; }
+        .row-details p { visibility: hidden; }
+        .running .row-details p, .done .row-details p { visibility: visible; }
+        .state { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px dashed #c4b5fd; }
+        .running .state { border: 3px solid #e4dcff; border-top-color: #7c3aed; animation: turn .8s linear infinite; }
+        .done .state { border: 0; background: linear-gradient(135deg, #34d399, #059669); animation: pop .35s ease; }
+        .done .state::after { content: "\2713"; color: #fff; font-size: 14px; font-weight: 800; }
+        @keyframes pop { from { transform: scale(.3); } }
+        .progress-fill { width: 0; animation: none; transition: width .8s ease; }
+        @media (prefers-reduced-motion: reduce) { .spin-a, .spin-b, .pulse, .scan { animation: none; } }
+        .human-profile-container, .ai-core { width: 156px; height: 156px; }
+        .avatar-core-wrapper .human-profile-container { flex-shrink: 0; }
+        .fire { animation: fire 2.1s ease-in-out infinite; }
+        @keyframes fire { 0%, 100% { opacity: .25; } 50% { opacity: 1; filter: drop-shadow(0 0 4px #67e8f9); } }
+        @media (prefers-reduced-motion: reduce) { .fire { animation: none; } }
     </style>
 </head>
 <body>
 
     <div class="app-container" id="mainDashboard">
-        <div class="status-bar">
-            <span>9:41</span>
-            <div class="status-icons">
-                <i class="fa-solid fa-signal"></i>
-                <i class="fa-solid fa-wifi"></i>
-                <i class="fa-solid fa-battery-full"></i>
-            </div>
-        </div>
-
         <div class="network-canvas">
             <svg class="network-rings" viewBox="0 0 400 400">
                 <circle cx="200" cy="200" r="95" fill="none" stroke="rgba(168, 85, 247, 0.15)" stroke-width="1.5" stroke-dasharray="5 5" />
@@ -438,39 +460,22 @@
             <div class="avatar-core-wrapper">
                 <div class="avatar-glow"></div>
                 <div class="human-profile-container">
-                    <svg class="upgraded-brain-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="nodeCoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#6366f1" />
-                                <stop offset="100%" stop-color="#a855f7" />
-                            </linearGradient>
-                            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                                <feGaussianBlur stdDeviation="3" result="blur" />
-                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                            </filter>
-                        </defs>
-                        
-                        <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(99, 102, 241, 0.15)" stroke-width="1" />
-                        <circle cx="50" cy="50" r="28" fill="none" stroke="rgba(168, 85, 247, 0.2)" stroke-width="1.5" stroke-dasharray="3 3" />
-                        
-                        <g class="spin-layer-slow">
-                            <path d="M50,22 L72,35 L72,65 L50,78 L28,65 L28,35 Z" fill="none" stroke="url(#nodeCoreGrad)" stroke-width="1.5" filter="url(#glow)" />
-                            <path d="M50,22 L50,78 M28,35 L72,65 M28,65 L72,35" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1" />
-                        </g>
-
-                        <g class="spin-layer-fast">
-                            <path d="M50,35 L63,42 L63,58 L50,65 L37,58 L37,42 Z" fill="none" stroke="#ffffff" stroke-width="1.2" />
-                            
-                            <circle cx="50" cy="22" r="4.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.5" style="animation: signalPulse 2s infinite ease-in-out; transform-origin: 50px 22px;" />
-                            <circle cx="72" cy="35" r="4.5" fill="#6366f1" stroke="#ffffff" stroke-width="1.5" style="animation: signalPulse 2s infinite ease-in-out 0.3s; transform-origin: 72px 35px;" />
-                            <circle cx="72" cy="65" r="4.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.5" style="animation: signalPulse 2s infinite ease-in-out 0.6s; transform-origin: 72px 65px;" />
-                            <circle cx="50" cy="78" r="4.5" fill="#6366f1" stroke="#ffffff" stroke-width="1.5" style="animation: signalPulse 2s infinite ease-in-out 0.9s; transform-origin: 50px 78px;" />
-                            <circle cx="28" cy="65" r="4.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.5" style="animation: signalPulse 2s infinite ease-in-out 1.2s; transform-origin: 28px 65px;" />
-                            <circle cx="28" cy="35" r="4.5" fill="#6366f1" stroke="#ffffff" stroke-width="1.5" style="animation: signalPulse 2s infinite ease-in-out 1.5s; transform-origin: 28px 35px;" />
-                        </g>
-                        
-                        <circle cx="50" cy="50" r="6" fill="url(#nodeCoreGrad)" stroke="#ffffff" stroke-width="2" filter="url(#glow)" />
-                    </svg>
+                    <svg class="ai-core" viewBox="0 0 140 140" aria-hidden="true">
+<defs><radialGradient id="flesh" cx=".36" cy=".28" r=".85"><stop stop-color="#ffd9e8"/><stop offset=".45" stop-color="#e58ab8"/><stop offset="1" stop-color="#8a4aa8"/></radialGradient>
+<clipPath id="bc"><path d="M27 76C20 62 27 47 40 43C42 31 57 24 68 29C77 21 94 23 99 32C112 32 121 43 118 53C127 62 122 77 112 80C110 91 96 96 86 91C78 99 62 98 57 90C44 94 31 87 27 76Z"/></clipPath></defs>
+<circle cx="70" cy="70" r="68" fill="#1e1745"/>
+<circle class="spin-b" cx="70" cy="70" r="63" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-dasharray="60 30 8 30"/>
+<g class="pulse">
+<path d="M76 90q2 16 11 28l-11 3q-9-14-12-29z" fill="#b9679f"/>
+<path d="M82 90q22-10 29 2-3 15-23 12z" fill="#a85a9d"/>
+<path d="M87 94q10 3 21-2M87 99q9 3 18-2" stroke="#6d2f78" stroke-width="1.3" fill="none"/>
+<path d="M27 76C20 62 27 47 40 43C42 31 57 24 68 29C77 21 94 23 99 32C112 32 121 43 118 53C127 62 122 77 112 80C110 91 96 96 86 91C78 99 62 98 57 90C44 94 31 87 27 76Z" fill="url(#flesh)"/>
+<g clip-path="url(#bc)" fill="none" stroke-linecap="round">
+<g stroke="#7a2f73" stroke-width="3.4" opacity=".75"><path d="M40 44q10 1 9 11t10 9"/><path d="M68 30q-9 10 1 16t1 16q-6 7 3 12"/><path d="M99 33q-13 3-10 13t-6 13q10 8 2 17"/><path d="M30 66q10-6 18 2t17 0"/><path d="M118 54q-12-3-15 8t-16 9"/><path d="M40 82q7-9 17-4t15-5"/><path d="M57 90q1-10 12-10t12-9"/><path d="M86 91q-3-10 8-13t16 2"/><path d="M52 34q9 5 5 13"/><path d="M81 27q-7 8 3 13t12 1"/><path d="M111 66q-8 1-10 8"/><path d="M33 55q9 1 11 9"/></g>
+<g stroke="#ffe3f0" stroke-width="1.3" opacity=".8" transform="translate(-1.6 -1.8)"><path d="M40 44q10 1 9 11t10 9"/><path d="M68 30q-9 10 1 16t1 16q-6 7 3 12"/><path d="M99 33q-13 3-10 13t-6 13q10 8 2 17"/><path d="M30 66q10-6 18 2t17 0"/><path d="M118 54q-12-3-15 8t-16 9"/><path d="M40 82q7-9 17-4t15-5"/><path d="M57 90q1-10 12-10t12-9"/><path d="M86 91q-3-10 8-13t16 2"/><path d="M52 34q9 5 5 13"/><path d="M81 27q-7 8 3 13t12 1"/><path d="M111 66q-8 1-10 8"/><path d="M33 55q9 1 11 9"/></g></g>
+<g stroke="#67e8f9" stroke-width="1" fill="none" opacity=".7"><path d="M50 55 70 46 89 59 66 74 46 74 50 55 66 74M89 59 103 48M89 59 91 83"/></g>
+<g fill="#cffafe"><circle class="fire" cx="50" cy="55" r="2.6" style="animation-delay:0.0s"/><circle class="fire" cx="70" cy="46" r="2.6" style="animation-delay:0.3s"/><circle class="fire" cx="89" cy="59" r="2.6" style="animation-delay:0.6s"/><circle class="fire" cx="66" cy="74" r="2.6" style="animation-delay:0.8999999999999999s"/><circle class="fire" cx="103" cy="48" r="2.6" style="animation-delay:1.2s"/><circle class="fire" cx="46" cy="74" r="2.6" style="animation-delay:1.5s"/><circle class="fire" cx="91" cy="83" r="2.6" style="animation-delay:1.7999999999999998s"/></g></g>
+<rect class="scan" x="18" y="32" width="104" height="2" rx="1" fill="#67e8f9"/></svg>
                 </div>
             </div>
 
@@ -493,11 +498,7 @@
         <div class="text-header">
             <h2>Analyzing <span>Your Skills...</span></h2>
 
-            <p>
-            AI has analyzed your profile.
-            Your skill match score is 
-            <strong>{{ score }}%</strong>
-            </p>
+            <p id="summary" data-score="{{ score }}">AI has analyzed your profile. Your skill match score is ready.</p>
         </div>
 
         <div class="status-glass-card">
@@ -509,7 +510,7 @@
                         <p>AI matched your goal with industry roles.</p>
                     </div>
                 </div>
-                <div class="status-indicator"><i data-lucide="check-circle-2" class="success-check"></i></div>
+                <div class="status-indicator"><span class="state"></span></div>
             </div>
 
             <div class="card-row">
@@ -520,7 +521,7 @@
                         <p>Your selected skills have been recorded.</p>
                     </div>
                 </div>
-                <div class="status-indicator"><i data-lucide="check-circle-2" class="success-check"></i></div>
+                <div class="status-indicator"><span class="state"></span></div>
             </div>
 
             <div class="card-row">
@@ -529,16 +530,10 @@
                     <div class="row-details">
                         <h4>Detecting Missing Skills</h4>
 
-                        <p>
-                        {% if missing %}
-                        {{ missing|join(', ') }}
-                        {% else %}
-                        No skill gaps detected
-                        {% endif %}
-                        </p>
+                        <p id="missing" data-value="{{ missing|join(', ') if missing else 'No skill gaps detected' }}">Checking the skills you still need.</p>
                     </div>
                 </div>
-                <div class="status-indicator"><i class="fa-solid fa-circle-notch loading-spinner"></i></div>
+                <div class="status-indicator"><span class="state"></span></div>
             </div>
 
             <div class="card-row">
@@ -547,19 +542,15 @@
                     <div class="row-details">
                         <h4>Building Career Roadmap</h4>
 
-                        <p>
-                        AI created your {{ level }} roadmap.
-                        </p>
+                        <p id="level" data-value="{{ level }}">AI created your career roadmap.</p>
                     </div>
                 </div>
-                <div class="status-indicator"><i class="fa-solid fa-circle-notch loading-spinner"></i></div>
+                <div class="status-indicator"><span class="state"></span></div>
             </div>
         </div>
 
         <div class="progress-group">
-            <div class="progress-title">
-            {{ score }}% Skill Match Complete
-            </div>
+            <div class="progress-title">Skill Match Complete</div>
             <div class="progress-track">
                 <div class="progress-fill"></div>
             </div>
@@ -585,16 +576,42 @@
     </div>
 
     <script>
-        lucide.createIcons();
+if (window.lucide) lucide.createIcons();
+const rows = document.querySelectorAll('.card-row');
+const fill = document.querySelector('.progress-fill');
+// Fill in real results from Flask. Without Flask, the normal text stays.
+const real = v => v && !v.includes('{') ? v : '';
+const summary = document.getElementById('summary');
+const found = parseFloat(real(summary.dataset.score));
+const score = isNaN(found) ? 100 : Math.min(100, found);
+if (!isNaN(found)) {
+    summary.innerHTML = 'AI has analyzed your profile. Your skill match score is <strong>' + found + '%</strong>';
+    document.querySelector('.progress-title').textContent = found + '% Skill Match Complete';
+}
+const gaps = document.getElementById('missing');
+if (real(gaps.dataset.value)) gaps.textContent = gaps.dataset.value;
+const level = document.getElementById('level');
+if (real(level.dataset.value)) level.textContent = 'AI created your ' + level.dataset.value + ' roadmap.';
+const STEP = 2800; // time for each step, in milliseconds
 
-        // Makes the page fade out smoothly and navigate to sixth.html after 5 seconds
+// Run the steps one after another, then go to the next page
+function runStep(i) {
+    if (i === rows.length) {
         setTimeout(() => {
             document.body.style.opacity = '0';
-            setTimeout(() => {
-                window.location.href = "/sixth";
-            }, 500); 
-        }, 4500); 
-    </script>
+            setTimeout(() => { window.location.href = "/sixth"; }, 500);
+        }, 1500);
+        return;
+    }
+    rows[i].classList.add('running');
+    setTimeout(() => {
+        rows[i].classList.replace('running', 'done');
+        fill.style.width = (score * (i + 1) / rows.length) + '%';
+        runStep(i + 1);
+    }, STEP);
+}
+setTimeout(() => runStep(0), 500);
+</script>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

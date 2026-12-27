@@ -534,20 +534,34 @@
             width: 100%;
             max-width: 90px;
         }
+    /* ===== Theme upgrade ===== */
+        .phone-frame { padding-top: 16px; }
+        .report-emblem { display: flex; justify-content: center; margin-bottom: 4px; filter: drop-shadow(0 8px 10px rgba(124,58,237,.28)); flex-shrink: 0; }
+        .goal-match-panel { color: #fff; background: radial-gradient(circle at 100% 0, rgba(236,72,153,.55), transparent 55%), linear-gradient(135deg, #312e81, #6d28d9); box-shadow: 0 6px 0 #2a2270, 0 18px 30px -12px rgba(76,29,149,.55); }
+        .goal-match-panel .goal-meta h2, .goal-match-panel h3, .goal-match-panel .metric-label h4, .goal-match-panel .match-feedback h4 { color: #fff; }
+        .goal-match-panel .metric-label p, .goal-match-panel .match-feedback p { color: #ddd6fe; }
+        .chart-radial path:first-child { stroke: rgba(255,255,255,.18); }
+        .chart-radial path:nth-child(2) { stroke: #f9a8d4; }
+        .goal-match-panel .view-details-action { background: #fff; color: #5b21b6; }
+        .skills-grid-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .column-card { min-width: 0; border: 1px solid #fff; box-shadow: 0 14px 26px -18px rgba(79,70,229,.55); }
+        .strengths-theme { border-top: 4px solid #22c55e; }
+        .missing-theme { border-top: 4px solid #f97316; }
+        .skill-item-bar { border: 1px solid #f0edfb; box-shadow: 0 3px 0 #ebe7fa; }
+        .strengths-theme .skill-item-bar { border-left: 3px solid #22c55e; }
+        .missing-theme .skill-item-bar { border-left: 3px solid #fb7185; }
+        .strengths-theme .skills-list-stack:not(:has(.skill-item-bar))::after { content: "\1F331  No matching skills yet. Your first one will appear here."; display: block; text-align: center; font-size: 10.5px; line-height: 1.5; color: #64748b; padding: 22px 8px; border: 1.5px dashed #bbf7d0; border-radius: 12px; }
+        .ai-rec-banner { background: linear-gradient(120deg, #fff 50%, #f3e8ff); border: 1px solid #e9d5ff; }
+        .avatar-box-3d { width: 48px; height: 48px; flex-shrink: 0; border-radius: 16px; background: linear-gradient(145deg, #a78bfa, #5b21b6); box-shadow: 0 10px 16px -8px #5b21b6, inset 0 2px 2px rgba(255,255,255,.4); }
+        .avatar-box-3d i { color: #fff; }
+        .summary-bar-card { border: 1px solid #ece9fb; box-shadow: 0 14px 26px -18px rgba(79,70,229,.55); }
+        .btn-3d-primary { background: linear-gradient(90deg, #6366f1, #a855f7 60%, #ec4899); }
     </style>
 </head>
 <body>
 
     <div class="phone-frame">
-        <div class="status-bar">
-            <span>9:41</span>
-            <div class="status-bar-icons">
-                <i class="fa-solid fa-signal"></i>
-                <i class="fa-solid fa-wifi"></i>
-                <i class="fa-solid fa-battery-full"></i>
-            </div>
-        </div>
-
+        <div class="report-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" width="60" height="60" fill="none"><rect x="10" y="8" width="38" height="48" rx="8" fill="#fff" stroke="#8b5cf6" stroke-width="3"/><path d="M19 42v-8M29 42V24M39 42V30" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="44" r="11" fill="#fde7f3" stroke="#ec4899" stroke-width="3.500"/><path d="m52 52 8 8" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/></svg></div>
         <div class="nav-ribbon">
             <h2 class="nav-title">Skill Gap <span>Report</span></h2>
         </div>
