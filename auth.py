@@ -23,7 +23,7 @@ query("CREATE TABLE IF NOT EXISTS visitors (email TEXT PRIMARY KEY, name TEXT NO
 @auth.before_app_request
 def require_login():
     # Only the welcome page, login page and static files are public
-    if request.path in ("/", "/login") or request.path.startswith("/static/"):
+    if request.path in ("/", "/login", "/service-worker.js") or request.path.startswith("/static/"):
         return None
     if "user" not in session:
         return redirect("/login")
