@@ -1,8 +1,19 @@
+import os
+from auth import auth
+
 from flask import Flask, render_template, request, redirect, session, jsonify
 
 from ai_model import User, analyse_skills, progress, generate_roadmap
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "change-this-for-local-testing")
+app.register_blueprint(auth)
+
+@app.route("/service-worker.js")
+def service_worker():
+    response = app.send_static_file("service-worker.js")
+    response.headers["Cache-Control"] = "no-cache"
+    return response
 
 app.secret_key = "ai_skill_secret_key"
 @app.route("/")

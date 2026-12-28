@@ -754,6 +754,19 @@
         </nav>
     </div>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js")
+            .then(function (registration) {
+                console.log("Gap2Grow PWA is ready!", registration);
+            })
+            .catch(function (error) {
+                console.error("PWA registration failed:", error);
+            });
+    });
+}
+</script>
 
 </body>
 </html>

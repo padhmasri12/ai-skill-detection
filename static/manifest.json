@@ -1,0 +1,27 @@
+
+{
+  "id": "/",
+  "name": "Gap2Grow - AI Skill Gap Detection",
+  "short_name": "Gap2Grow",
+  "description": "Discover your skill gaps and grow your career with AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#6C3BFF",
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
